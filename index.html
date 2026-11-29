@@ -139,6 +139,75 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
 .set select{font:inherit;font-size:1rem;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}
 .rate{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--muted)}
 .rate input{flex:1;accent-color:var(--coral)}
+/* ---------- unit game ---------- */
+#game{z-index:25;align-items:stretch}
+.gcard{width:100%;max-width:640px;margin:auto;background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+.ghead{display:flex;align-items:center;gap:10px}
+.ghead h3{margin:0;flex:1;min-width:0;font-family:var(--display);font-size:1.25rem;color:var(--sea)}
+.gstars{display:flex;gap:2px;font-family:var(--display);font-weight:800;color:#9a6a08;align-items:center}
+.gstars svg{width:22px;height:22px}
+.gclose{width:38px;height:38px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0;font-size:1.2rem;font-weight:800;color:var(--ink)}
+.gdots{display:flex;gap:4px}.gdots i{flex:1;height:8px;border-radius:4px;background:rgba(42,35,53,.15)}.gdots i.d{background:var(--leaf)}.gdots i.c{background:var(--coral)}
+.gq{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,3.8vw,1.45rem);text-align:center;line-height:1.5;text-wrap:balance}
+.gfeed{min-height:1.6em;text-align:center;font-family:var(--display);font-weight:800;font-size:1.1rem;margin:0}
+.gfeed.ok{color:#2f6d33}.gfeed.no{color:#b23a26}
+.garea{position:relative;min-height:300px;border-radius:18px;overflow:hidden}
+/* balloons */
+.sky{background:linear-gradient(#bfe3f3,#e9f6fb);border:2.5px solid var(--ink)}
+.sky .cloud{position:absolute;width:90px;height:30px;background:#fff;border-radius:30px;opacity:.85}
+.balloons{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-end;padding:0 8px 18px;gap:6px}
+.bal{position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:bfloat 3s ease-in-out infinite;flex:1;max-width:150px}
+.bal:nth-child(2){animation-delay:.5s}.bal:nth-child(3){animation-delay:1s}.bal:nth-child(4){animation-delay:1.5s}
+.bal .b{width:100%;aspect-ratio:4/5;max-width:130px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;border:2.5px solid var(--ink);display:grid;place-items:center;padding:8px;font-family:var(--display);font-weight:800;font-size:clamp(.85rem,2.8vw,1.05rem);line-height:1.3;color:var(--ink);text-align:center;box-shadow:inset -10px -12px 0 rgba(0,0,0,.08)}
+.bal .s{width:2px;height:46px;background:var(--ink);opacity:.6}
+.bal.pop{animation:bpop .35s ease-out forwards}
+.bal.shake .b{animation:shake .4s}
+.bal.fade{opacity:.35;pointer-events:none}
+@keyframes bfloat{50%{transform:translateY(-12px)}}
+@keyframes bpop{to{transform:scale(1.5);opacity:0}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.gfig{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:90px}
+/* sort */
+.sortbox{display:flex;flex-direction:column;gap:12px;padding:12px;background:#fdf6e6;border:2.5px dashed var(--earth)}
+.card{align-self:center;min-width:170px;max-width:90%;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 18px;text-align:center;font-family:var(--display);font-weight:800;font-size:1.3rem;box-shadow:0 4px 0 var(--ink);animation:capin .35s ease-out}
+.card.shake{animation:shake .4s}
+.left{text-align:center;color:var(--muted);font-weight:700;margin:0}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.bin{border:3px solid var(--ink);border-radius:16px;padding:10px 8px;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;min-height:84px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 4px 0 var(--ink)}
+.bin small{font-weight:700;font-size:.8rem;opacity:.95;line-height:1.4}
+.bin:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+/* order */
+.orderbox{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5ef;border:2.5px dashed var(--leaf)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:10px;font-family:var(--display);font-weight:800;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 3px 0 var(--ink);position:relative}
+.tile svg{width:96px;height:62px}
+.tile .n{position:absolute;top:-12px;inset-inline-start:-10px;width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-size:1rem;border:2px solid var(--ink)}
+.tile.used{opacity:.55;pointer-events:none}
+.tile.shake{animation:shake .4s}
+/* flag builder */
+.flagbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px;background:#fbf3e0;border:2.5px dashed #c48a12}
+.bflag{width:min(280px,80%);aspect-ratio:3/2;border:3px solid var(--ink);display:grid;grid-template-rows:1fr 1fr 1fr;position:relative;background:#fff}
+.bflag div{border-bottom:2px dashed #ccc;transition:background .4s}
+.bflag div:last-of-type{border-bottom:0}
+.bflag div.cur{outline:4px solid var(--coral);outline-offset:-4px}
+.bflag .emb{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.bflag .emb svg{width:34%;height:auto}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sw{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.sw.shake{animation:shake .4s}
+.embs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.embs button{width:84px;height:84px;border-radius:16px;border:3px solid var(--ink);background:#fff;padding:6px;box-shadow:0 3px 0 var(--ink)}
+.embs button.shake{animation:shake .4s}
+/* finish */
+.gend{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:10px}
+.gend svg.trophy{width:130px;height:130px}
+.gend h2{margin:0;font-family:var(--display);font-size:2rem;color:var(--sea)}
+.gend .big{display:flex;gap:6px}.gend .big svg{width:44px;height:44px}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.unit .gamebtn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sun);border:2px solid var(--ink);border-radius:14px;padding:9px 12px;font-size:1rem;font-weight:800;color:var(--ink);width:100%}
+.unit .gamebtn svg{width:22px;height:22px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;max-width:calc(100% - 32px);text-align:center}
 @media (max-width:520px){.cap{min-height:6.4em}.cbtn{width:46px;height:46px}.cbtn.big{width:58px;height:58px}.ring{width:78px;height:78px}}
 @media (prefers-reduced-motion:reduce){.float,.spin,.spinr,.pulse,.tw,.needle,.orbit,.fly,.bob,.wave,.blink,.fall{animation:none!important}.draw{stroke-dashoffset:0!important}}
@@ -194,6 +263,7 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
     <h2>برافو يا بطلة!</h2>
     <p class="sub" id="endText"></p>
     <button class="pill go" id="nextUnitBtn">يلا على الوحدة اللي بعدها</button>
+    <button class="pill go" id="gameBtn">🎮 العبي لعبة الوحدة</button>
     <button class="pill alt" id="againBtn">أرجع للقايمة</button>
     <button class="pill alt" id="closeEnd">أرجع للجزء الأخير</button>
   </div>
@@ -209,6 +279,7 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
     <div class="qbtns"><button class="pill alt" id="tryBtn">جرّبي الصوت</button><button class="pill" id="setDone">تمام</button></div>
   </div>
 </div>
+<div class="over" id="game" hidden><div class="gcard" id="gBox"></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -1078,8 +1149,8 @@ function unitScenes(u){return scenes.filter(s=>s.u===u)}
 function buildProg(){
   $('prog').onclick=e=>{const k=e.target.dataset.k;if(k!=null){S.paused=false;go(+k)}};
   $('lessons').innerHTML=UNITS.map(U=>{const ss=unitScenes(U.n);const seen={};const ls=ss.filter(s=>{const key=s.l+'|'+(s.lt||'');if(seen[key])return false;seen[key]=1;return true});
-    return `<div class="unit u${U.n}"><h3>${U.name}<small>${U.title}</small></h3><div class="lessons">${ls.map(s=>`<button data-k="${s.k}">${s.l}<span>${s.lt||s.t}</span></button>`).join('')}</div></div>`}).join('');
-  $('lessons').onclick=e=>{const b=e.target.closest('button');if(b)begin(+b.dataset.k)};
+    return `<div class="unit u${U.n}"><h3>${U.name}<small>${U.title}</small></h3><div class="lessons">${ls.map(s=>`<button data-k="${s.k}">${s.l}<span>${s.lt||s.t}</span></button>`).join('')}</div>${GAMES[U.n]?`<button class="gamebtn" data-u="${U.n}">${STAR} العبي لعبة الوحدة</button>`:''}</div>`}).join('');
+  $('lessons').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u)return openGame(+b.dataset.u);begin(+b.dataset.k)};
 }
 function drawProg(){const u=scenes[S.i].u,ss=unitScenes(u);
   $('prog').innerHTML=ss.map(s=>`<button aria-label="${s.t}" data-k="${s.k}" class="${s.k<S.i?'done':s.k===S.i?'cur':''}"></button>`).join('');
@@ -1139,7 +1210,7 @@ function clipOne(src,onEnd,onTime,quick){const t=tok;const au=new Audio(src);cur
   au.ontimeupdate=()=>{if(t===tok&&onTime)onTime(au.currentTime)};au.onended=fin;
   au.onerror=()=>{if(t!==tok)return;cur=null;toast('ملف صوت ماشتغلش، هكمّل بالكلام المكتوب.');setTimeout(fin,3000)};
   $('stageEl').classList.add('talking');au.play().catch(()=>{if(t!==tok)return;S.paused=true;icons();$('stageEl').classList.remove('talking');toast('دوسي على زرار التشغيل عشان يشتغل الصوت.')})}
-function finish(){stopAll();S.paused=true;icons();const u=scenes[S.i].u;$('endText').textContent=UNITS[u-1].done;const nx=scenes.find(s=>s.u===u+1);$('nextUnitBtn').hidden=!nx;$('nextUnitBtn').onclick=()=>{if(nx)begin(nx.k)};$('end').hidden=false}
+function finish(){stopAll();S.paused=true;icons();const u=scenes[S.i].u;$('endText').textContent=UNITS[u-1].done;const nx=scenes.find(s=>s.u===u+1);$('nextUnitBtn').hidden=!nx;$('nextUnitBtn').onclick=()=>{if(nx)begin(nx.k)};$('gameBtn').onclick=()=>openGame(u);$('nextUnitBtn').className='pill alt';$('end').hidden=false}
 function begin(k){
   $('start').hidden=true;$('end').hidden=true;
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -1166,6 +1237,112 @@ $('sndBtn').onclick=()=>{if(!synth){toast('المتصفح ده مش بيدعم �
 $('revealBtn').onclick=()=>{stopAll();S.paused=false;S.phase='ans';icons();run()};
 $('nextBtn').onclick=()=>{S.paused=false;nextScene()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();togglePause()}});
+
+/* ---------- unit games ---------- */
+const BCOL=['#ffb3a7','#ffe08a','#b9e4a8','#a9d8f0'];
+const STAR='<svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" fill="#f3b331" stroke="#2a2335" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const compassFig=dir=>{const ang={'شمال':0,'شرق':90,'جنوب':180,'غرب':270,'شمال شرق':45,'جنوب شرق':135,'جنوب غرب':225,'شمال غرب':315}[dir];
+ return `<svg class="gfig" viewBox="0 0 120 90"><circle cx="60" cy="45" r="40" fill="#fff" stroke="#2a2335" stroke-width="3"/><text x="60" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#e2553f">ش</text><g transform="rotate(${ang} 60 45)"><polygon points="60,10 67,45 53,45" fill="#e2553f"/><polygon points="60,80 67,45 53,45" fill="#8a8a96"/></g><circle cx="60" cy="45" r="5" fill="#f3b331" stroke="#2a2335" stroke-width="1.5"/></svg>`};
+const swatchFig=c=>`<svg class="gfig" viewBox="0 0 120 90"><rect x="20" y="10" width="80" height="70" rx="12" fill="${c}" stroke="#2a2335" stroke-width="3"/></svg>`;
+const flagMini=(mid)=>`<svg viewBox="0 0 96 62"><rect width="96" height="62" fill="#fff" stroke="#2a2335" stroke-width="2"/><rect width="96" height="20.7" fill="#ce1126"/><rect y="41.3" width="96" height="20.7" fill="#111"/>${mid}<rect width="96" height="62" fill="none" stroke="#2a2335" stroke-width="2"/></svg>`;
+const eagleS=(cx,cy,s)=>`<g transform="translate(${cx},${cy}) scale(${s})" fill="#c9a227" stroke="#7a5d0a" stroke-width="1"><path d="M0-14C-4-14-6-10-5-7L-4-4L-18-10C-20 0-12 6-6 6L-4 12H4L6 6C12 6 20 0 18-10L4-4L5-7C6-10 4-14 0-14Z"/><rect x="-8" y="12" width="16" height="3"/></g>`;
+const hawkS=(cx,cy,s)=>`<g transform="translate(${cx},${cy}) scale(${s})" fill="#c9a227" stroke="#7a5d0a" stroke-width="1"><path d="M0-12C-3-12-5-9-4-6L-16-12C-16-2-10 4-4 4L-6 12H6L4 4C10 4 16-2 16-12L4-6C5-9 3-12 0-12Z"/></g>`;
+const starsS=`<polygon points="${star(36,31,6,2.6)}" fill="#2a9d4b"/><polygon points="${star(60,31,6,2.6)}" fill="#2a9d4b"/>`;
+
+const GAMES={
+1:{title:'لعبة الوحدة الأولى: كابتن الخريطة',rounds:[
+ {type:'pop',q:'فرقعي البالونة اللي فيها الاتجاه اللي بتطلع منه الشمس الصبح',opts:['الغرب','الشرق','الشمال','الجنوب'],ans:1},
+ {type:'pop',q:'الإبرة الحمرا بتشاور على أنهي اتجاه؟',fig:compassFig('شمال شرق'),opts:['شمال غرب','جنوب شرق','شمال شرق','جنوب غرب'],ans:2},
+ {type:'sort',q:'حطّي كل اتجاه في السلة الصح',bins:[['اتجاهات أصلية','var(--sea)'],['اتجاهات فرعية','var(--leaf)']],items:[['الشمال',0],['الجنوب الغربي',1],['الشرق',0],['الشمال الشرقي',1],['الغرب',0],['الجنوب الشرقي',1]]},
+ {type:'pop',q:'اللون ده على الخريطة معناه إيه؟',fig:swatchFig('#a8673a'),opts:['بحار','سهول','جبال وهضاب'],ans:2},
+ {type:'pop',q:'إيه عنصر الخريطة اللي بيشرح معنى الرموز والألوان؟',opts:['عنوان الخريطة','مفتاح الخريطة','وردة البوصلة','مقياس الرسم'],ans:1},
+ {type:'pop',q:'المسافة على الخريطة ٣ سم، وكل ١ سم = ١٠٠ كم. المسافة الحقيقية كام؟',opts:['٣٠ كم','١٠٣ كم','٣٠٠ كم'],ans:2},
+ {type:'sort',q:'مين بيستخدم الخريطة في إيه؟',bins:[['المزارع','var(--leaf)','الأرض الزراعية'],['الطيار','var(--sea)','مسار الرحلات'],['السايح','#c48a12','الأماكن الأثرية']],items:[['يحدد مكان أرضه',0],['يحدد طريق الطيارة',1],['يوصل للأهرامات',2]]},
+ {type:'order',q:'رتّبي رحلة الخريطة من زمان للنهارده',items:['ورق البردي','خريطة الإدريسي للعالم','الإسطرلاب','جي بي إس على الموبايل']},
+ {type:'pop',q:'مين العالمة اللي طوّرت جهاز الإسطرلاب؟',opts:['مريم الإسطرلابي','الإدريسي','الخديوي إسماعيل'],ans:0},
+ {type:'sort',q:'حقيقة ولا رأي ولا شائعة؟',bins:[['حقيقة','var(--leaf)'],['رأي','#c48a12'],['شائعة','var(--coral)']],items:[['الشمس بتطلع من الشرق',0],['أنا شايفة إن الجغرافيا أحلى مادة',1],['كلام مالوش مصدر ومش صحيح',2]]}
+]},
+2:{title:'لعبة الوحدة التانية: عمدة المدينة',rounds:[
+ {type:'sort',q:'كل مكان بيقدّم خدمة إيه؟',bins:[['تعليمية','#c48a12'],['صحية','var(--coral)'],['أمنية','var(--sea)'],['تجارية','var(--leaf)']],items:[['المدرسة',0],['المستشفى',1],['قسم الشرطة',2],['السوق',3],['الجامعة',0],['العيادة',1],['الحماية المدنية',2],['المحلات',3]]},
+ {type:'pop',q:'بنبني المصانع فين في المدينة؟',opts:['جنب المدارس','على أطراف المدينة','في قلب المدينة'],ans:1},
+ {type:'sort',q:'كل مدينة على أنهي بحر؟',bins:[['البحر المتوسط','var(--sea)'],['البحر الأحمر','var(--coral)']],items:[['بورسعيد',0],['الغردقة',1],['الإسكندرية',0],['شرم الشيخ',1]]},
+ {type:'pop',q:'أول جامع اتبنى في مصر وإفريقيا؟',opts:['الجامع الأزهر','جامع عمرو بن العاص','جامع السلطان حسن'],ans:1},
+ {type:'pop',q:'إيه وسيلة المواصلات الصديقة للبيئة اللي بتقوّي العضلات؟',opts:['العربية','العجلة','الأتوبيس'],ans:1},
+ {type:'sort',q:'دي من حاجات زمان ولا النهارده؟',bins:[['زمان','#a8673a'],['النهارده','var(--sea)']],items:[['لمبة الجاز',0],['الموبايل',1],['التليفون الأرضي',0],['الساعة الذكية',1]]},
+ {type:'pop',q:'مين اللي بنى مدينة أخيتاتون؟',opts:['الملك إخناتون','توت عنخ آمون','جوهر الصقلي'],ans:0},
+ {type:'sort',q:'صنّفي المحافظات',bins:[['الوجه البحري','var(--leaf)'],['الوجه القبلي','#c48a12'],['الحدود الصحراوية','#7a4fa0']],items:[['الإسكندرية',0],['أسوان',1],['مطروح',2],['المنوفية',0],['قنا',1],['الوادي الجديد',2]]},
+ {type:'pop',q:'أصغر محافظة في مصر مساحةً؟',opts:['الوادي الجديد','القاهرة','دمياط'],ans:2},
+ {type:'pop',q:'العاصمة الإدارية الجديدة بتقع فين؟',opts:['غرب القاهرة','شرق القاهرة','جنوب أسوان'],ans:1}
+]},
+3:{title:'لعبة الوحدة التالتة: بطلة العلم',rounds:[
+ {type:'flag',q:'ابني علم مصر بنفسك!'},
+ {type:'pop',q:'اللون الأحمر في العلم بيرمز لإيه؟',opts:['دم الشهدا','السلام','الاستعمار'],ans:0},
+ {type:'pop',q:'اللون الأسود بيرمز لإيه؟',opts:['النقاء','فترات الاستعمار','القوة'],ans:1},
+ {type:'sort',q:'كل مملكة كان شعارها إيه؟',bins:[['مملكة الشمال','var(--leaf)'],['مملكة الجنوب','var(--river)']],items:[['نبات البردي',0],['زهرة اللوتس',1]]},
+ {type:'order',q:'رتّبي أعلام مصر من الأقدم للأحدث',items:['ثورة يوليو','الجمهورية العربية المتحدة','اتحاد الجمهوريات العربية','علم مصر الحالي'],figs:[flagMini(eagleS(48,31,.7)),flagMini(starsS),flagMini(hawkS(48,31,.75)),flagMini(eagleS(48,31,.8))]},
+ {type:'sort',q:'ده صح ولا غلط نعمله مع العلم؟',bins:[['صح','var(--leaf)'],['غلط','var(--coral)']],items:[['نقف باحترام واحنا بنحيّيه',0],['نرسم عليه',1],['نرفعه عالي بفخر',0],['نرميه على الأرض',1]]}
+]}
+};
+
+const GS={u:1,i:0,stars:0,miss:0,lock:false};
+function gsound(type){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;
+ const notes=type==='ok'?[660,880,1100]:type==='pop'?[1200]:type==='win'?[523,659,784,1046]:[220,180];
+ notes.forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,now+k*.1);g.gain.exponentialRampToValueAtTime(.001,now+k*.1+.22);o.connect(g).connect(actx.destination);o.start(now+k*.1);o.stop(now+k*.1+.25)})}catch(e){}}
+function confettiBurst(){let c=$('confetti');if(!c){c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c)}
+ const ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#e2553f','#f3b331','#4f9a52','#2a86b0','#7a4fa0'];
+ const P=Array.from({length:140},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.5,vx:(Math.random()-.5)*3,vy:Math.random()*3+2,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6}));
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t=0;(function f(){ctx.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.4);ctx.restore()});if(++t<200)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height)})()}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function openGame(u){stopAll();S.paused=true;icons();$('start').hidden=true;$('end').hidden=true;GS.u=u;GS.i=0;GS.stars=0;$('game').hidden=false;
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}gRound()}
+function gHeader(){const G=GAMES[GS.u];const n=G.rounds.length;
+ return `<div class="ghead"><h3>${G.title}</h3><span class="gstars">${STAR}<span>${ar(GS.stars)}</span></span><button class="gclose" id="gClose" aria-label="اقفلي اللعبة">✕</button></div>
+ <div class="gdots">${G.rounds.map((_,k)=>`<i class="${k<GS.i?'d':k===GS.i?'c':''}"></i>`).join('')}</div>`}
+function gFeed(t,c){const f=$('gFeed');f.textContent=t;f.className='gfeed '+(c||'')}
+function gDone(){if(GS.miss===0){GS.stars++;gFeed(['برافو عليكي! نجمة ليكي','جميل قوي! كسبتي نجمة','شاطرة! نجمة جديدة'][GS.i%3],'ok')}else gFeed('برافو! خلصتيها','ok');
+ gsound('ok');setTimeout(()=>{GS.i++;gRound()},1400)}
+function gRound(){const G=GAMES[GS.u];const R=G.rounds[GS.i];GS.miss=0;GS.lock=false;const box=$('gBody');
+ if(!R){return gEnd()}
+ let body='';
+ if(R.type==='pop'){const order=shuffle(R.opts.map((o,k)=>k));
+  body=`<p class="gq">${R.q}</p><div class="garea sky"><div class="cloud" style="top:20px;left:8%"></div><div class="cloud" style="top:60px;right:10%;width:70px"></div>${R.fig||''}<div class="balloons">${order.map((k,j)=>`<button class="bal" data-k="${k}"><span class="b" style="background:${BCOL[j%4]}">${R.opts[k]}</span><span class="s"></span></button>`).join('')}</div></div>`}
+ if(R.type==='sort'){GS.queue=shuffle(R.items);
+  body=`<p class="gq">${R.q}</p><div class="garea sortbox"><div class="card" id="gCard"></div><p class="left" id="gLeft"></p><div class="bins">${R.bins.map((b,k)=>`<button class="bin" data-k="${k}" style="background:${b[1]}">${b[0]}${b[2]?`<small>${b[2]}</small>`:''}<small class="cnt" data-c="0"></small></button>`).join('')}</div></div>`}
+ if(R.type==='order'){GS.next=0;const idx=shuffle(R.items.map((_,k)=>k));
+  body=`<p class="gq">${R.q}</p><div class="garea orderbox"><div class="tiles">${idx.map(k=>`<button class="tile" data-k="${k}">${R.figs?R.figs[k]:''}<span>${R.items[k]}</span></button>`).join('')}</div></div>`}
+ if(R.type==='flag'){GS.fstep=0;
+  body=`<p class="gq" id="gFq">${R.q} اختاري لون الشريط اللي فوق</p><div class="garea flagbox"><div class="bflag" id="gFlag"><div class="cur"></div><div></div><div></div><span class="emb" id="gEmb"></span></div>
+  <div class="swatches" id="gSw">${shuffle([['#ce1126','أحمر'],['#ffffff','أبيض'],['#111111','أسود'],['#2a9d4b','أخضر'],['#2a86b0','أزرق']]).map(c=>`<button class="sw" data-c="${c[0]}" aria-label="${c[1]}" style="background:${c[0]}"></button>`).join('')}</div>
+  <div class="embs" id="gEm" hidden>${shuffle([['eagle',eagleS(36,36,1.7)],['hawk',hawkS(36,36,1.8)],['star',`<polygon points="${star(36,36,22,9)}" fill="#2a9d4b"/>`]]).map(e=>`<button data-e="${e[0]}"><svg viewBox="0 0 72 72">${e[1]}</svg></button>`).join('')}</div></div>`}
+ $('gBox').innerHTML=gHeader()+body+'<p class="gfeed" id="gFeed"></p>';
+ $('gClose').onclick=closeGame;
+ if(R.type==='pop'){$('gBox').querySelectorAll('.bal').forEach(b=>b.onclick=()=>{if(GS.lock)return;const k=+b.dataset.k;
+   if(k===R.ans){GS.lock=true;gsound('pop');b.classList.add('pop');$('gBox').querySelectorAll('.bal').forEach(x=>x!==b&&x.classList.add('fade'));gDone()}
+   else{GS.miss++;gsound('no');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');gFeed('مش دي.. حاولي تاني!','no')}})}
+ if(R.type==='sort'){const show=()=>{const it=GS.queue[0];if(!it){GS.lock=true;return gDone()}$('gCard').textContent=it[0];$('gCard').classList.remove('shake');$('gLeft').textContent='فاضل '+ar(GS.queue.length)};show();
+  $('gBox').querySelectorAll('.bin').forEach(b=>b.onclick=()=>{if(GS.lock)return;const it=GS.queue[0];if(!it)return;
+   if(+b.dataset.k===it[1]){gsound('pop');GS.queue.shift();const c=b.querySelector('.cnt');c.dataset.c=+c.dataset.c+1;c.textContent='✓ '+ar(c.dataset.c);gFeed('صح!','ok');show()}
+   else{GS.miss++;gsound('no');const cd=$('gCard');cd.classList.remove('shake');void cd.offsetWidth;cd.classList.add('shake');gFeed('مش السلة دي.. فكّري تاني','no')}})}
+ if(R.type==='order'){$('gBox').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(GS.lock)return;const k=+t.dataset.k;
+   if(k===GS.next){gsound('pop');t.classList.add('used');t.insertAdjacentHTML('beforeend',`<span class="n">${ar(k+1)}</span>`);GS.next++;gFeed('صح!','ok');if(GS.next===R.items.length){GS.lock=true;gDone()}}
+   else{GS.miss++;gsound('no');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');gFeed('مش ده اللي عليه الدور','no')}})}
+ if(R.type==='flag'){const want=['#ce1126','#ffffff','#111111'],names=['اللي فوق','اللي في النص','اللي تحت'];const rows=$('gFlag').querySelectorAll('div');
+  $('gSw').querySelectorAll('.sw').forEach(s=>s.onclick=()=>{if(GS.lock||GS.fstep>2)return;
+   if(s.dataset.c===want[GS.fstep]){gsound('pop');rows[GS.fstep].style.background=want[GS.fstep];rows[GS.fstep].classList.remove('cur');GS.fstep++;
+     if(GS.fstep<3){rows[GS.fstep].classList.add('cur');$('gFq').textContent='برافو! دلوقتي لون الشريط '+names[GS.fstep];gFeed('صح!','ok')}
+     else{$('gSw').hidden=true;$('gEm').hidden=false;$('gFq').textContent='آخر حاجة: اختاري اللي بيتحط في نص العلم';gFeed('','')}}
+   else{GS.miss++;gsound('no');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');gFeed('مش اللون ده.. افتكري ألوان علمنا','no')}});
+  $('gEm').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(GS.lock)return;
+   if(b.dataset.e==='eagle'){GS.lock=true;$('gEmb').innerHTML=`<svg viewBox="0 0 72 72">${eagleS(36,36,1.7)}</svg>`;$('gFq').textContent='الله! ده علم مصر بالظبط';confettiBurst();gDone()}
+   else{GS.miss++;gsound('no');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');gFeed('لأ.. اللي في نص علمنا النسر الدهبي','no')}})}
+}
+function gEnd(){const G=GAMES[GS.u],n=G.rounds.length,s=GS.stars;const lvl=s>=n-1?3:s>=Math.ceil(n/2)?2:1;
+ const msg=lvl===3?'إنتي بطلة الوحدة!':lvl===2?'شاطرة جداً! كمان شوية وتبقي بطلة':'برافو إنك خلصتي! جربي تاني وتجمعي نجوم أكتر';
+ $('gBox').innerHTML=`<div class="gend"><svg class="trophy" viewBox="0 0 120 120"><path d="M38 20H82V48Q82 72 60 76Q38 72 38 48Z" fill="#f3b331" stroke="#2a2335" stroke-width="4"/><path d="M38 28H22Q22 52 42 56M82 28H98Q98 52 78 56" fill="none" stroke="#2a2335" stroke-width="4"/><rect x="52" y="76" width="16" height="18" fill="#c48a12" stroke="#2a2335" stroke-width="3"/><rect x="36" y="94" width="48" height="14" rx="3" fill="#a8673a" stroke="#2a2335" stroke-width="3"/><polygon class="pulse" points="${star(60,44,14,6)}" fill="#fff"/></svg>
+ <h2>${msg}</h2><p class="sub">${s===0?'لسه ماجمعتيش نجوم':s===1?'جمعتي نجمة واحدة':s<=10?'جمعتي '+ar(s)+' نجوم':'جمعتي '+ar(s)+' نجمة'} من ${ar(n)}</p><div class="big">${[0,1,2].map(k=>k<lvl?STAR:STAR.replace('#f3b331','#e8e0cc')).join('')}</div>
+ <div class="gbtns"><button class="pill go" id="gAgain">نلعب تاني</button><button class="pill alt" id="gMenu">أرجع للقايمة</button></div></div>`;
+ gsound('win');confettiBurst();$('gAgain').onclick=()=>openGame(GS.u);$('gMenu').onclick=()=>{closeGame();$('start').hidden=false}}
+function closeGame(){$('game').hidden=true;const c=$('confetti');c&&c.getContext('2d').clearRect(0,0,c.width,c.height)}
 
 buildProg();renderScene();setStep(99);icons();
 </script>
