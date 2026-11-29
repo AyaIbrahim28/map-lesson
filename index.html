@@ -114,6 +114,15 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
 .ocard h2{font-family:var(--display);font-size:clamp(2rem,8vw,2.8rem);margin:0;line-height:1.1;font-weight:800;color:var(--sea)}
 .ocard .sub{margin:0;font-weight:700;color:var(--muted);line-height:1.6}
 .go{font-size:1.4rem;padding:12px 34px}
+.over{align-items:safe center}
+.home{flex:none;width:38px;height:38px;border-radius:12px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:0;box-shadow:0 3px 0 var(--ink)}
+.home svg{width:20px;height:20px}
+.units{display:grid;gap:12px;width:100%}
+.unit{border:2.5px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;text-align:start}
+.unit h3{margin:0;padding:9px 14px;font-family:var(--display);font-size:1.15rem;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.unit h3 small{font-size:.8rem;font-weight:700;opacity:.9}
+.unit .lessons{padding:10px}
+.u1 h3{background:var(--sea)}.u2 h3{background:var(--earth)}.u3 h3{background:var(--coral)}
 .lessons{display:grid;gap:8px;width:100%}
 .lessons button{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:9px 12px;font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
 .lessons button span{color:var(--muted);font-weight:600}
@@ -140,7 +149,7 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
 
 <div class="app" dir="rtl">
   <header>
-    <div class="top"><span class="chip" id="chip">الدرس الأول</span><h1 id="title">رحلة الخريطة</h1><span class="count" id="count"></span></div>
+    <div class="top"><button class="home" id="homeBtn" aria-label="القايمة"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></button><span class="chip" id="chip">الدرس الأول</span><h1 id="title">رحلة الخريطة</h1><span class="count" id="count"></span></div>
     <nav class="prog" id="prog" aria-label="أجزاء الدرس"></nav>
   </header>
   <main class="stage" id="stageEl">
@@ -172,10 +181,10 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
   <div class="ocard">
     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fff" stroke="#2a2335" stroke-width="4"/><g class="spin" style="animation-duration:30s"><polygon points="60,10 68,52 60,60 52,52" fill="#e2553f"/><polygon points="60,110 68,68 60,60 52,68" fill="#2a2335"/><polygon points="10,60 52,52 60,60 52,68" fill="#1d5c74"/><polygon points="110,60 68,52 60,60 68,68" fill="#1d5c74"/></g><circle cx="60" cy="60" r="6" fill="#f3b331" stroke="#2a2335" stroke-width="2"/></svg>
     <h2>رحلة الخريطة</h2>
-    <p class="sub">الوحدة الأولى · دراسات اجتماعية · الصف الرابع<br>شرح بالحكاية والرسومات، وبعد كل جزء سؤال ونفكّر فيه ٣٠ ثانية</p>
+    <p class="sub">دراسات اجتماعية · الصف الرابع · الترم الأول<br>شرح بالحكاية والرسومات، وبعد كل جزء سؤال ونفكّر فيه ٣٠ ثانية</p>
     <button class="pill go" id="goBtn">يلا نبدأ!</button>
-    <div class="lessons" id="lessons"></div>
-    <p class="note">شغّلي الصوت عشان تسمعي مريم وهي بتشرح. أحلى صوت بنت مصري بيشتغل على متصفح Microsoft Edge، وتقدري تغيّري الصوت من زرار الإعدادات تحت.</p>
+    <div class="units" id="lessons"></div>
+    <p class="note">شغّلي الصوت عشان تسمعي مريم وهي بتشرح. أحلى صوت مصري طبيعي (سلمى) بيشتغل على متصفح Microsoft Edge على الكمبيوتر.</p>
   </div>
 </div>
 
@@ -183,8 +192,9 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
   <div class="ocard">
     <svg viewBox="0 0 120 120"><polygon class="pulse" points="60,8 74,42 112,44 82,68 92,106 60,84 28,106 38,68 8,44 46,42" fill="#f3b331" stroke="#2a2335" stroke-width="4" stroke-linejoin="round"/></svg>
     <h2>برافو يا بطلة!</h2>
-    <p class="sub">خلّصتي الوحدة الأولى كلها: الاتجاهات، والخريطة وعناصرها، وتطور الخريطة، ومصادر المعلومات.</p>
-    <button class="pill go" id="againBtn">نعيد من الأول</button>
+    <p class="sub" id="endText"></p>
+    <button class="pill go" id="nextUnitBtn">يلا على الوحدة اللي بعدها</button>
+    <button class="pill alt" id="againBtn">أرجع للقايمة</button>
     <button class="pill alt" id="closeEnd">أرجع للجزء الأخير</button>
   </div>
 </div>
@@ -195,7 +205,7 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
     <select id="voiceSel"></select>
     <label for="rateIn">سرعة الكلام</label>
     <div class="rate"><span>أبطأ</span><input type="range" id="rateIn" min="0.7" max="1.1" step="0.02"><span>أسرع</span></div>
-    <p class="note" id="voiceHint">أحلى صوت بنت مصري هو <b>صوت سلمى</b>، وبيظهر لما تفتحي الصفحة من متصفح <b>Microsoft Edge</b> على الكمبيوتر. على الموبايل، اختاري أي صوت مكتوب جنبه "صوت بنت".</p>
+    <p class="note" id="voiceHint">الصوت المصري الطبيعي هو <b>سلمى (Natural)</b>، وبيظهر بس لما تفتحي الدرس من متصفح <b>Microsoft Edge</b> على الكمبيوتر، وبيحتاج نت. الموبايلات مافيهاش صوت مصري طبيعي.</p>
     <div class="qbtns"><button class="pill alt" id="tryBtn">جرّبي الصوت</button><button class="pill" id="setDone">تمام</button></div>
   </div>
 </div>
@@ -633,13 +643,404 @@ const NARR=[
 'صح ولا غلط: نقدر نقرا الخريطة بسهولة من غير مقياس الرسم.','غلط! من غير مقياس الرسم، بيصعب علينا نقرا الخريطة.']
 ];
 NARR.forEach((n,k)=>{const s=scenes[k];if(n[0].length!==s.lines.length)console.warn('line count',k);s.lines=n[0];s.q=n[1];s.a=n[2]});
+/* ---------- unit 2 & 3 drawing helpers ---------- */
+const house=(x,y,s=1,c='#f2c46b',r='var(--coral)')=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-14" y="-12" width="28" height="24" fill="${c}" stroke="#2a2335" stroke-width="2"/><path d="M-19-11L0-27L19-11Z" fill="${r}" stroke="#2a2335" stroke-width="2" stroke-linejoin="round"/><rect x="-4" y="0" width="8" height="12" fill="var(--earth)"/></g>`;
+const tower=(x,y,w,h,c='#c9d6df')=>{let win='';for(let r=y+8;r<y+h-10;r+=14)for(let q=x+6;q<x+w-8;q+=12)win+=`<rect x="${q}" y="${r}" width="6" height="7" fill="var(--sea)" opacity=".8"/>`;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#2a2335" stroke-width="2"/>${win}`};
+const tree=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-2.5" y="0" width="5" height="14" fill="var(--earth)"/><circle cy="-6" r="12" fill="var(--leaf)" stroke="#2a2335" stroke-width="1.5"/></g>`;
+const factory=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 20V-6L-15 4V-6L0 4V-6L15 4V-24H25V20Z" fill="#b9b4c4" stroke="#2a2335" stroke-width="2" stroke-linejoin="round"/><g class="float"><circle cx="20" cy="-34" r="7" fill="#9a96a3" opacity=".7"/><circle cx="28" cy="-44" r="9" fill="#9a96a3" opacity=".5"/></g></g>`;
+const car=(x,y,s=1,c='var(--coral)')=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 4V-6L-14-6L-8-16H10L16-6H22V4Z" fill="${c}" stroke="#2a2335" stroke-width="2" stroke-linejoin="round"/><rect x="-5" y="-13" width="8" height="7" fill="#d5edf6"/><rect x="5" y="-13" width="7" height="7" fill="#d5edf6"/><circle cx="-12" cy="5" r="5" fill="#2a2335"/><circle cx="12" cy="5" r="5" fill="#2a2335"/></g>`;
+const cow=(x,y)=>`<g transform="translate(${x},${y})"><ellipse rx="14" ry="8" fill="#fff" stroke="#2a2335" stroke-width="1.6"/><circle cx="-4" cy="-2" r="3" fill="#2a2335"/><circle cx="15" cy="-6" r="5.5" fill="#fff" stroke="#2a2335" stroke-width="1.6"/><path d="M-9 7v7M9 7v7" stroke="#2a2335" stroke-width="2"/></g>`;
+const pill=(x,y,w,txt,c,z=13,tc='#fff')=>`<rect x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="14" fill="${c}"/>${T(x,y+5,txt,{z,f:tc})}`;
+const mosque=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-34" y="-20" width="68" height="40" fill="#efe0bd" stroke="#2a2335" stroke-width="2"/><path d="M-20-20A20 20 0 0 1 20-20Z" fill="#d6b06c" stroke="#2a2335" stroke-width="2"/><rect x="40" y="-62" width="12" height="82" fill="#efe0bd" stroke="#2a2335" stroke-width="2"/><path d="M40-62L46-74L52-62Z" fill="#d6b06c" stroke="#2a2335" stroke-width="1.5"/>${[-24,-8,8,24].map(a=>`<path d="M${a-5} 20V2A5 5 0 0 1 ${a+5} 2V20" fill="var(--sea)" opacity=".75"/>`).join('')}</g>`;
+const church=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-40" y="10" width="20" height="40" fill="#c9a25e" stroke="#2a2335" stroke-width="2"/><rect x="20" y="10" width="20" height="40" fill="#c9a25e" stroke="#2a2335" stroke-width="2"/><rect x="-46" y="-30" width="92" height="40" fill="#f3e3c7" stroke="#2a2335" stroke-width="2"/><path d="M-46-30L0-54L46-30Z" fill="#a8673a" stroke="#2a2335" stroke-width="2" stroke-linejoin="round"/><path d="M0-54V-70M-6-64H6" stroke="#2a2335" stroke-width="2.5"/>${[-28,-8,12,30].map(a=>`<path d="M${a-5} 4V-12A5 5 0 0 1 ${a+5}-12V4" fill="var(--sea)" opacity=".7"/>`).join('')}</g>`;
+const tram=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0-40V-24M-10-40H10" stroke="#2a2335" stroke-width="2"/><rect x="-34" y="-24" width="68" height="34" rx="6" fill="#e9b949" stroke="#2a2335" stroke-width="2"/>${[-26,-10,6].map(a=>`<rect x="${a}" y="-18" width="12" height="12" fill="#d5edf6"/>`).join('')}<circle cx="-18" cy="12" r="5" fill="#2a2335"/><circle cx="18" cy="12" r="5" fill="#2a2335"/></g>`;
+const metro=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-40-20H30Q42-20 42-6V10H-40Z" fill="#dfe7ee" stroke="#2a2335" stroke-width="2"/><rect x="-40" y="0" width="82" height="5" fill="var(--coral)"/>${[-32,-16,0,16].map(a=>`<rect x="${a}" y="-14" width="11" height="10" fill="var(--sea)"/>`).join('')}<circle cx="-24" cy="12" r="4.5" fill="#2a2335"/><circle cx="24" cy="12" r="4.5" fill="#2a2335"/></g>`;
+const mono=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-46" y="14" width="92" height="7" fill="#8a8a96"/><rect x="-6" y="21" width="12" height="30" fill="#8a8a96"/><path d="M-44 12V-8Q-44-20-30-20H32Q46-20 46-6V12Z" fill="#fff" stroke="#2a2335" stroke-width="2"/><rect x="-44" y="2" width="90" height="5" fill="var(--sea)"/>${[-34,-18,-2,14].map(a=>`<rect x="${a}" y="-14" width="11" height="10" fill="var(--river)"/>`).join('')}</g>`;
+const bike=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" fill="none" stroke="#2a2335" stroke-width="2.5"><circle cx="-20" cy="8" r="13"/><circle cx="20" cy="8" r="13"/><path d="M-20 8L-6-12H14L20 8M-6-12L4 8L14-12M-10-18H-2M10-20L14-12" stroke="var(--leaf)" stroke-width="3.5" stroke-linecap="round"/></g>`;
+const icoBox=(x,y,c,glyph,label,s,z=13)=>`<g data-s="${s}"><rect x="${x-56}" y="${y-38}" width="112" height="92" rx="16" fill="#fff" stroke="${c}" stroke-width="3"/><g transform="translate(${x},${y})">${glyph}</g>${T(x,y+44,label,{z,f:c})}</g>`;
+const GL={
+ school:`<rect x="-24" y="-10" width="48" height="30" fill="#f2c46b" stroke="#2a2335" stroke-width="2"/><path d="M-28-10L0-28L28-10Z" fill="var(--coral)" stroke="#2a2335" stroke-width="2"/><rect x="-5" y="6" width="10" height="14" fill="var(--earth)"/><path d="M0-28V-40" stroke="#2a2335" stroke-width="2"/><rect x="0" y="-40" width="12" height="7" fill="var(--coral)"/>`,
+ hosp:`<rect x="-24" y="-20" width="48" height="40" fill="#fff" stroke="#2a2335" stroke-width="2"/><path d="M-5-14h10v9h9v10h-9v9h-10v-9h-9v-10h9z" fill="var(--coral)"/>`,
+ police:`<path d="M0-24L22-15V0Q22 16 0 24Q-22 16-22 0V-15Z" fill="var(--sea)" stroke="#2a2335" stroke-width="2"/><polygon points="${star(0,-1,10,4.5)}" fill="var(--sun)"/>`,
+ shop:`<rect x="-24" y="-8" width="48" height="28" fill="#fff" stroke="#2a2335" stroke-width="2"/><path d="M-28-8L-22-24H22L28-8Z" fill="var(--leaf)" stroke="#2a2335" stroke-width="2"/><path d="M-28-8h56" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/><rect x="-16" y="2" width="12" height="18" fill="var(--earth)"/><rect x="2" y="0" width="14" height="10" fill="#d5edf6"/>`,
+ park:`${tree(-12,0,1)}${tree(12,4,.8)}<path d="M-26 20H26" stroke="var(--earth)" stroke-width="3"/><rect x="-6" y="8" width="20" height="4" fill="var(--earth)"/>`,
+ bank:`<path d="M-26-10L0-24L26-10Z" fill="#d6b06c" stroke="#2a2335" stroke-width="2"/><rect x="-24" y="14" width="48" height="6" fill="#d6b06c" stroke="#2a2335" stroke-width="2"/>${[-16,-5,6,17].map(a=>`<rect x="${a-3}" y="-8" width="6" height="22" fill="#fff" stroke="#2a2335" stroke-width="1.5"/>`).join('')}`,
+ fire:`<rect x="-28" y="-10" width="56" height="24" rx="3" fill="var(--coral)" stroke="#2a2335" stroke-width="2"/><rect x="8" y="-20" width="20" height="12" fill="var(--coral)" stroke="#2a2335" stroke-width="2"/><rect x="12" y="-17" width="12" height="7" fill="#d5edf6"/><path d="M-26-14H4" stroke="#8a8a96" stroke-width="4"/><circle class="blink" cx="18" cy="-24" r="3" fill="var(--sun)"/><circle cx="-14" cy="15" r="5" fill="#2a2335"/><circle cx="16" cy="15" r="5" fill="#2a2335"/>`,
+ flame:`<path d="M0 22C-16 22-18 6-10-6C-8 2-4 2-4 2C-6-10 2-18 6-24C6-12 16-8 16 6C16 16 10 22 0 22Z" fill="#f08a24" stroke="#2a2335" stroke-width="1.8"/><path d="M0 20C-6 20-8 12-3 6C-2 10 2 10 2 10C2 4 6 2 7-2C9 6 8 20 0 20Z" fill="var(--sun)"/>`
+};
+function miniFlag(x,y,w,h,mid='',extra=''){return `<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" fill="none" stroke="#2a2335" stroke-width="2"/><rect width="${w}" height="${h/3}" fill="#ce1126"/><rect y="${h/3}" width="${w}" height="${h/3}" fill="#fff"/><rect y="${2*h/3}" width="${w}" height="${h/3}" fill="#111"/>${mid}<rect width="${w}" height="${h}" fill="none" stroke="#2a2335" stroke-width="2"/>${extra}</g>`}
+const eagle=(cx,cy,s=1)=>`<g transform="translate(${cx},${cy}) scale(${s})" fill="#c9a227" stroke="#7a5d0a" stroke-width="1"><path d="M0-14C-4-14-6-10-5-7L-4-4L-18-10C-20 0-12 6-6 6L-4 12H4L6 6C12 6 20 0 18-10L4-4L5-7C6-10 4-14 0-14Z"/><rect x="-8" y="12" width="16" height="3"/></g>`;
+const papyrus=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 30V-10M-8 30V-4M8 30V-2" stroke="var(--leaf)" stroke-width="3"/><path d="M0-10l-12-16h24z M-8-4l-14-10 6-4z M8-2l14-10-6-4z" fill="#7fb069" stroke="#2a2335" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+const lotus=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 30V2" stroke="var(--leaf)" stroke-width="3"/><path d="M0 4C-6-6-6-16 0-24C6-16 6-6 0 4Z M0 4C-12 0-18-8-18-16C-8-14-2-8 0 4Z M0 4C12 0 18-8 18-16C8-14 2-8 0 4Z" fill="#9ad0ec" stroke="#2a2335" stroke-width="1.5"/></g>`;
+const kid=(x,y,s=1,c='#2b4fa0')=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-30" r="10" fill="var(--skin)" stroke="#2a2335" stroke-width="1.5"/><path d="M-10-34Q0-46 10-34" fill="#4a3426"/><path d="M-11-18H11L13 8H-13Z" fill="${c}" stroke="#2a2335" stroke-width="1.5"/><path d="M-6 8V26M6 8V26" stroke="#2a2335" stroke-width="4" stroke-linecap="round"/></g>`;
+
+function egyptBig(extra=''){return `<g>
+<path d="M60 30H340V250H60Z" fill="var(--land)" stroke="#2a2335" stroke-width="2.5"/>
+<path d="M60 30H340V58Q300 70 262 56Q220 50 196 62Q150 52 100 60Q80 62 60 66Z" fill="var(--water)"/>
+<path d="M262 58L276 60L340 186V250H330L300 170L278 100Z" fill="var(--water)"/>
+<path d="M276 62L286 100L272 120L268 84Z" fill="#e7cf8f" stroke="#2a2335" stroke-width="1"/>
+<path d="M205 250C210 228 216 218 208 200C198 180 184 172 192 150C200 128 186 108 194 86" fill="none" stroke="var(--river)" stroke-width="4" stroke-linecap="round"/>
+<path d="M194 86L178 64M194 86L194 62M194 86L210 64" stroke="var(--river)" stroke-width="3" fill="none"/>
+${T(190,46,'البحر المتوسط',{z:12,f:'var(--sea)'})}${T(322,222,'البحر الأحمر',{z:10,f:'var(--sea)'})}${extra}</g>`}
+const city=(x,y,label,c,s,dy=-10,a='middle')=>`<g data-s="${s}"><circle class="pulse" cx="${x}" cy="${y}" r="13" fill="${c}" opacity=".3"/><circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/>${T(x,y+dy,label,{z:14,f:c,a})}</g>`;
+
+
+/* ---------- more glyphs ---------- */
+Object.assign(GL,{
+ train:`<path d="M-38 10V-10Q-38-20-26-20H30L40-6V10Z" fill="#fff" stroke="#2a2335" stroke-width="2"/><rect x="-38" y="0" width="78" height="5" fill="var(--coral)"/>${[-30,-16,-2,12].map(a=>`<rect x="${a}" y="-14" width="10" height="9" fill="var(--river)"/>`).join('')}<path d="M-20-20V-30M-24-30H-6" stroke="#2a2335" stroke-width="2"/><circle cx="-24" cy="12" r="4" fill="#2a2335"/><circle cx="24" cy="12" r="4" fill="#2a2335"/>`,
+ bus:`<rect x="-38" y="-20" width="76" height="32" rx="6" fill="var(--sea)" stroke="#2a2335" stroke-width="2"/>${[-30,-14,2,18].map(a=>`<rect x="${a}" y="-14" width="12" height="11" fill="#d5edf6"/>`).join('')}<rect x="-38" y="2" width="76" height="4" fill="var(--sun)"/><circle cx="-22" cy="13" r="5" fill="#2a2335"/><circle cx="22" cy="13" r="5" fill="#2a2335"/>`,
+ lamp:`<path d="M-8 14H8L6-2H-6Z" fill="#c48a12" stroke="#2a2335" stroke-width="1.5"/><path d="M-9-2Q-12-18 0-22Q12-18 9-2Z" fill="#fff4d6" stroke="#2a2335" stroke-width="1.5"/><path d="M0-6q-3-5 0-9q3 4 0 9z" fill="#f08a24"/>`,
+ bulb:`<circle cy="-6" r="13" fill="var(--sun)" stroke="#2a2335" stroke-width="2"/><rect x="-6" y="6" width="12" height="9" fill="#8a8a96"/><path d="M-20-20l-5-5M20-20l5-5M0-24v-6" stroke="var(--sun)" stroke-width="2.5"/>`,
+ phoneOld:`<rect x="-18" y="-4" width="36" height="20" rx="4" fill="#2a2335"/><path d="M-16-4Q0-22 16-4" stroke="#2a2335" stroke-width="6" fill="none"/><circle cy="6" r="5" fill="#8a8a96"/>`,
+ mobile:`<rect x="-11" y="-20" width="22" height="40" rx="4" fill="#2a2335"/><rect x="-8" y="-15" width="16" height="28" fill="var(--river)"/>`,
+ watch:`<rect x="-5" y="-22" width="10" height="44" rx="3" fill="#2a2335"/><rect x="-10" y="-11" width="20" height="22" rx="6" fill="#2a2335"/><rect x="-7" y="-8" width="14" height="16" rx="2" fill="var(--leaf)"/>`,
+ drone:`<rect x="-8" y="-4" width="16" height="8" rx="3" fill="#5a536b"/><path d="M-8 0H-22M8 0H22" stroke="#5a536b" stroke-width="2.5"/><g class="spin" style="animation-duration:.4s"><ellipse cx="-22" cy="-5" rx="9" ry="2.5" fill="#8a8a96"/></g><g class="spin" style="animation-duration:.4s"><ellipse cx="22" cy="-5" rx="9" ry="2.5" fill="#8a8a96"/></g><rect x="-6" y="6" width="12" height="10" fill="#e4c58a" stroke="#2a2335" stroke-width="1.5"/>`,
+ tractor:`<rect x="-24" y="-8" width="30" height="16" fill="var(--leaf)" stroke="#2a2335" stroke-width="2"/><rect x="0" y="-24" width="18" height="18" fill="#d5edf6" stroke="#2a2335" stroke-width="2"/><circle cx="-16" cy="12" r="8" fill="#2a2335"/><circle cx="14" cy="8" r="13" fill="#2a2335"/><circle cx="14" cy="8" r="5" fill="#8a8a96"/>`,
+ ai:`<rect x="-24" y="-20" width="48" height="34" rx="5" fill="#2a2335"/><rect x="-20" y="-16" width="40" height="26" fill="#0f2f3d"/><path class="draw" d="M-18 0H-8L-4-10L2 8L6-2H18" stroke="var(--leaf)" stroke-width="2.5" fill="none"/><rect x="-6" y="14" width="12" height="8" fill="#8a8a96"/>`,
+ obelisk:`<path d="M-7 22L-5-22L0-30L5-22L7 22Z" fill="#e4c58a" stroke="#2a2335" stroke-width="1.8"/><path d="M-2-14h4M-2-4h4M-2 6h4" stroke="var(--earth)" stroke-width="1.5"/>`,
+ boat:`<path d="M-30 4Q0 22 30 4Z" fill="#a8673a" stroke="#2a2335" stroke-width="2"/><path d="M0 4V-26" stroke="#2a2335" stroke-width="2"/><path d="M2-24L20-2H2Z" fill="#fff" stroke="#2a2335" stroke-width="1.5"/>`
+});
+const banner=(x,y,c='var(--coral)')=>`<g transform="translate(${x},${y})"><path d="M0 30V-24" stroke="#7a5d0a" stroke-width="3"/><path d="M0-22Q16-18 14-4Q8-8 0-6Z" fill="${c}" stroke="#2a2335" stroke-width="1.2"/></g>`;
+const crescent=(x,y,r)=>`<path d="M${x+r*.2} ${y-r}A${r} ${r} 0 1 0 ${x+r*.2} ${y+r}A${r*.8} ${r*.8} 0 1 1 ${x+r*.2} ${y-r}Z" fill="#fff"/>`;
+const hawk=(cx,cy,s=1)=>`<g transform="translate(${cx},${cy}) scale(${s})" fill="#c9a227" stroke="#7a5d0a" stroke-width="1"><path d="M0-12C-3-12-5-9-4-6L-16-12C-16-2-10 4-4 4L-6 12H6L4 4C10 4 16-2 16-12L4-6C5-9 3-12 0-12Z"/></g>`;
+const box=(x,y,w,h,stroke,fill='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+
+/* ---------- unit 2 & 3 scenes ---------- */
+const L_1='الدرس الأول',L_2='الدرس التاني',L_3='الدرس التالت',L_4='الدرس الرابع',L_5='الدرس الخامس';
+const T1='كيف تبدو مدينتنا؟',T2='تطور مدينتنا',T3='الأماكن الخدمية في مدينتنا',T4='مدينتنا في المستقبل',T5='أين تقع محافظتي؟',TF='علم وطننا مصر';
+const U2=[
+/* ===== U2 L1 ===== */
+{u:2,l:L_1,lt:T1,t:'القرية والمدينة',art:svg(`
+<g data-s="1">${T(200,30,'مدينتنا وحياتنا اليومية',{z:20,f:'var(--earth)'})}</g>
+<g data-s="2"><path d="M0 236Q100 222 200 236T400 232V260H0Z" fill="var(--river)" opacity=".85"/>${T(330,254,'نهر النيل',{z:12,f:'#fff'})}</g>
+<g data-s="3"><rect x="214" y="120" width="180" height="104" rx="12" fill="#e1f1d5"/>${[230,252,274].map(x=>`<path d="M${x} 214V190" stroke="var(--leaf)" stroke-width="3"/>`).join('')}${house(330,186,1.2)}${tree(372,170,.9)}${cow(250,200)}${T(304,140,'القرية',{z:20,f:'#2f6d33'})}</g>
+<g data-s="4"><rect x="6" y="56" width="186" height="168" rx="12" fill="#e3ecf6"/>${tower(16,120,30,96)}${tower(52,100,36,116,'#d9cfe0')}${tower(94,130,28,86,'#f0d9b5')}${factory(150,196,.7)}<g transform="translate(150,140) scale(.5)">${GL.shop}</g>${T(99,82,'المدينة',{z:20,f:'var(--sea)'})}</g>
+<g data-s="5">${arrow(214,132,196,132,'var(--leaf)','ahg',3)}${arrow(196,206,214,206,'var(--sea)','ah',3)}<rect x="150" y="40" width="100" height="26" rx="13" fill="var(--coral)"/>${T(200,58,'تبادل المنافع',{z:13,f:'#fff'})}</g>`),
+lines:['أهلاً يا حبيبتي! أنا مريم، ودلوقتي هنبدأ الوحدة التانية: مدينتنا وحياتنا اليومية.',
+'زمان، المصريين القدماء استقروا على ضفاف النيل، عشان المية العذبة كتير والأرض خصبة. زرعوا وبنوا بيوتهم، ومع الوقت ظهرت القرى والمدن.',
+'القرية: تجمّع سكني، أغلب الناس فيه بيشتغلوا في الزراعة وتربية الحيوانات.',
+'والمدينة: تجمّع سكني فيه خدمات كتير، وأنشطة زي الصناعة والتجارة، وبتتكون من أحياء كتير، كل حي ليه طابع خاص.',
+'والقرية والمدينة بيتبادلوا المنافع: المدينة بتاخد المنتجات الزراعية من القرية، والقرية بتاخد الخدمات والمنتجات الصناعية من المدينة.'],
+q:'إيه العلاقة بين القرية والمدينة؟',a:'تبادل المنافع: المدينة بتستفيد من المنتجات الزراعية بتاعة القرية، والقرية بتستفيد من الخدمات والمنتجات الصناعية بتاعة المدينة.'},
+
+{u:2,l:L_1,lt:T1,t:'أنواع المدن',art:svg(egyptBig(`
+<g data-s="1">${pill(104,112,112,'مدن نهرية','var(--river)',12)}${pill(104,142,112,'مدن ساحلية','var(--sea)',12)}${pill(104,172,112,'مدن صحراوية','var(--earth)',12)}</g>
+<g data-s="2">${city(194,90,'القاهرة','var(--river)',2,5,'start').replace('x="194" y="95"','x="206" y="100"')}${city(205,226,'أسوان','var(--river)',2,5,'end').replace('x="205" y="231"','x="195" y="231"')}</g>
+<g data-s="3">${city(150,64,'الإسكندرية','var(--sea)',3,4,'end').replace('x="150" y="68"','x="140" y="82"')}${city(258,62,'بورسعيد','var(--sea)',3,-10,'start').replace('x="258" y="52"','x="270" y="50"')}</g>
+<g data-s="4">${city(291,150,'الغردقة','var(--coral)',4,5,'end').replace('x="291" y="155"','x="280" y="155"')}${city(282,110,'شرم الشيخ','var(--coral)',4,-6,'start').replace('x="282" y="104"','x="294" y="100"')}</g>
+<g data-s="5">${city(150,222,'الخارجة','var(--earth)',5,-12)}</g>`)),
+lines:['المدن في مصر أنواع، على حسب مكانها.',
+'فيه مدن على ضفاف نهر النيل، زي القاهرة وأسوان.',
+'وفيه مدن ساحلية على البحر المتوسط، زي الإسكندرية وبورسعيد.',
+'ومدن ساحلية على البحر الأحمر، زي الغردقة وشرم الشيخ.',
+'وفيه مدن صحراوية، زي مدينة الخارجة.'],
+q:'بورسعيد بتقع على أنهي بحر؟ وشرم الشيخ؟',a:'بورسعيد على البحر المتوسط، وشرم الشيخ على البحر الأحمر.'},
+
+{u:2,l:L_1,lt:T1,t:'استخدامات الأرض',art:svg(`
+<rect x="20" y="20" width="360" height="220" rx="14" fill="#f4efe2" stroke="#2a2335" stroke-width="3"/>
+<g data-s="1"><path d="M200 20V240M20 130H380" stroke="#cfc6b0" stroke-width="10"/></g>
+<g data-s="2"><rect x="210" y="138" width="80" height="94" fill="#fde6d2" stroke="var(--coral)" stroke-width="2" stroke-dasharray="5 4"/>${house(232,196,.8)}${house(268,200,.7,'#efd9a6')}<g transform="translate(250,160) scale(.45)">${GL.school}</g>${T(250,226,'سكنية',{z:12,f:'var(--coral)'})}</g>
+<g data-s="3"><rect x="26" y="26" width="110" height="98" fill="#cfe8b8" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="5 4"/>${[40,60,80,100,120].map(x=>`<path d="M${x} 112V84" stroke="var(--leaf)" stroke-width="3"/>`).join('')}${T(81,58,'زراعية',{z:13,f:'#2f6d33'})}</g>
+<g data-s="4"><rect x="282" y="26" width="92" height="98" fill="#ebe7f0" stroke="#7a7290" stroke-width="2" stroke-dasharray="5 4"/>${factory(326,104,.9)}${T(328,46,'صناعية',{z:13,f:'#5a536b'})}${pill(330,150,96,'على الأطراف','var(--coral)',11)}</g>
+<g data-s="5"><rect x="150" y="60" width="100" height="62" fill="#d8efcf" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="5 4"/>${tree(176,96,.8)}${tree(200,100,.65)}${tree(224,96,.8)}${T(200,78,'ترفيهية',{z:12,f:'#2f6d33'})}</g>
+<g data-s="6"><rect x="40" y="138" width="110" height="94" fill="#fbecc8" stroke="#c48a12" stroke-width="2" stroke-dasharray="5 4"/><path d="M60 214L84 170L108 214Z" fill="#f2c46b" stroke="#2a2335" stroke-width="2"/><path d="M100 214L118 182L136 214Z" fill="#e4c58a" stroke="#2a2335" stroke-width="2"/>${T(95,226,'سياحية',{z:12,f:'#9a6a08'})}</g>`),
+lines:['تخيلي إنك مهندسة بتصممي مدينة. هنقسم الأرض لمناطق، وكل منطقة ليها استخدام.',
+'المناطق السكنية للبيوت اللي الناس عايشين فيها، وفيها الخدمات الأساسية زي المدارس والمستشفيات.',
+'والمناطق الزراعية في القرى وحوالين بعض المدن، بتطلّع المحاصيل والأكل، ودي ثروة قومية لازم نحافظ عليها.',
+'والمناطق الصناعية للمصانع، وبتكون على أطراف المدن، بعيد عن البيوت، عشان نقلل التلوث.',
+'والمناطق الترفيهية للفسحة، زي النوادي والحدايق الكبيرة. غالباً بتكون في قلب المدينة، وبتنقّي الهوا.',
+'والمناطق السياحية فيها آثار ومعالم طبيعية، زي المتاحف والمعابد القديمة. بتجذب الزوار من جوه مصر وبرّه، وبتوفّر فرص شغل.'],
+q:'ليه بنبني المناطق الصناعية على أطراف المدن؟',a:'عشان تكون بعيد عن المناطق السكنية، ونقلل التلوث.'},
+
+{u:2,l:L_1,lt:T1,t:'معالم مدينتنا',art:svg(`
+<rect x="0" y="210" width="400" height="50" fill="#e7cf8f"/>
+<g data-s="1"><circle class="rise" cx="200" cy="40" r="18" fill="var(--sun)"/></g>
+<g data-s="2">${mosque(290,180,1.25)}${T(300,246,'جامع عمرو بن العاص',{z:14})}${pill(300,30,170,'أول جامع في مصر وإفريقيا','var(--sea)',11)}</g>
+<g data-s="3">${church(100,150,1.05)}${T(100,246,'الكنيسة المعلقة',{z:14})}${pill(100,30,170,'فوق برجين من حصن قديم','var(--coral)',11)}</g>`),
+lines:['وكل مدينة ليها معالم مشهورة. تعالي نتعرف على معلمين مهمين في القاهرة.',
+'جامع عمرو بن العاص: أول جامع اتبنى في مصر وفي إفريقيا كلها. بناه عمرو بن العاص بعد الفتح الإسلامي لمصر.',
+'والكنيسة المعلقة: من أقدم الكنايس في القاهرة. اتسمت معلقة لأنها اتبنت فوق برجين من بقايا حصن قديم، فبتبان كأنها متعلقة فوق الأرض!'],
+q:'ليه الكنيسة المعلقة اتسمت بالاسم ده؟',a:'لأنها اتبنت فوق برجين من بقايا حصن عسكري قديم، فبتبان كأنها معلقة فوق الأرض.'},
+
+/* ===== U2 L2 ===== */
+{u:2,l:L_2,lt:T2,t:'زمان ودلوقتي',art:svg(`
+<g data-s="1">${T(200,36,'تطور مدينتنا',{z:26,f:'var(--sea)'})}</g>
+<g data-s="2"><rect x="230" y="60" width="150" height="150" rx="14" fill="#f3e3c7" stroke="var(--earth)" stroke-width="3"/>${house(270,150,1.2,'#e4c58a','#a8673a')}${house(340,156,.9,'#e4c58a','#a8673a')}<path d="M240 200Q300 186 370 200" stroke="#c9a25e" stroke-width="6" fill="none" stroke-dasharray="3 6"/>${T(305,86,'زمان',{z:18,f:'var(--earth)'})}
+<g class="spin" style="animation-duration:8s"><circle cx="200" cy="134" r="20" fill="#fff" stroke="#2a2335" stroke-width="3"/><path d="M200 134V120M200 134L210 140" stroke="#2a2335" stroke-width="3" stroke-linecap="round"/></g></g>
+<g data-s="3"><rect x="20" y="60" width="150" height="150" rx="14" fill="#e3ecf6" stroke="var(--sea)" stroke-width="3"/>${tower(34,116,32,74)}${tower(72,100,38,90,'#d9cfe0')}${tower(116,124,32,66,'#f0d9b5')}${T(95,86,'دلوقتي',{z:18,f:'var(--sea)'})}</g>
+<g data-s="4"><rect x="20" y="190" width="150" height="16" fill="#8a8a96"/><path d="M26 198H164" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/>${pill(95,236,150,'طرق أوسع ومواصلات أكتر','var(--sea)',11)}${pill(305,236,150,'طرق ضيقة ومواصلات قليلة','var(--earth)',11)}</g>`),
+lines:['برافو! يلا على الدرس التاني: تطور مدينتنا.',
+'تخيلي إن معانا آلة زمن رجّعتنا أيام زمان. هنلاقي بيوت بسيطة، وطرق ضيقة مش مرصوفة، ومواصلات قليلة.',
+'ومع الوقت، اتبنت مباني حديثة، وظهرت أحياء سكنية جديدة.',
+'والطرق اترصفت واتوسعت، والمواصلات اتنوعت، وبقت أسهل وأريح.'],
+q:'صح ولا غلط: زمان كانت المواصلات كتيرة ومتنوعة.',a:'غلط! زمان كانت المواصلات محدودة، ودلوقتي بقت متنوعة وأسهل وأريح.'},
+
+{u:2,l:L_2,lt:T2,t:'جهود الدولة',art:svg(`
+<g data-s="1">${T(200,30,'الدولة بتطوّر المساكن والخدمات',{z:17,f:'var(--sea)'})}</g>
+<g data-s="2">${box(214,50,170,96,'var(--earth)','#f6ead0')}${tower(240,80,26,56,'#f0d9b5')}${tower(272,70,30,66)}<path d="M310 136Q330 120 370 136" fill="#e7cf8f"/>${T(340,100,'مدن جديدة',{z:13,f:'var(--earth)'})}${T(340,118,'في الصحرا',{z:13,f:'var(--earth)'})}</g>
+<g data-s="3">${box(16,50,170,96,'var(--leaf)','#e1f1d5')}${house(50,118,1)}${tree(84,104,.8)}${T(136,94,'حياة كريمة',{z:15,f:'#2f6d33'})}${T(136,114,'تطوير الريف',{z:12})}</g>
+<g data-s="4">${box(214,156,170,96,'var(--river)','#e3f1fb')}<g transform="translate(250,204)"><path d="M0-18q-12 16 0 24q12-8 0-24z" fill="var(--river)"/></g><g transform="translate(286,204) scale(.8)">${GL.bulb}</g>${T(342,198,'مية وكهربا',{z:13,f:'var(--sea)'})}${T(342,216,'وصرف صحي',{z:13,f:'var(--sea)'})}</g>
+<g data-s="5">${box(16,156,170,96,'var(--coral)','#f9e3dc')}${tower(36,186,28,56,'#fde6d2')}${tower(70,176,28,66,'#fde6d2')}${T(136,198,'مساكن آمنة',{z:13,f:'#b23a26'})}${T(136,216,'بدل العشوائيات',{z:12})}</g>`),
+lines:['الدولة بتعمل مجهود كبير عشان تطوّر المساكن والخدمات.',
+'بنت مدن جديدة كتير في الصحرا، عشان تقلل الزحمة.',
+'وطوّرت الريف المصري من خلال مبادرة حياة كريمة.',
+'وحسّنت محطات مية الشرب، وحدّثت شبكات الكهربا والصرف الصحي.',
+'وشالت مناطق عشوائية كتير، وبنت مكانها مساكن آمنة ومناسبة.'],
+q:'ليه الدولة بتبني مدن جديدة في الصحرا؟',a:'عشان تقلل الزحمة.'},
+
+{u:2,l:L_2,lt:T2,t:'السويس مدينة الصمود',art:svg(`
+<rect x="0" y="200" width="400" height="60" fill="#e7cf8f"/>
+<g data-s="1">${T(200,34,'مدينة السويس',{z:22,f:'var(--sea)'})}</g>
+<g data-s="2"><g opacity=".75" transform="translate(50,0)"><path d="M240 200V130L256 120L262 140L280 128V200Z" fill="#b9b4c4" stroke="#2a2335" stroke-width="2"/><path d="M300 200V150L316 160L330 140V200Z" fill="#b9b4c4" stroke="#2a2335" stroke-width="2"/></g><g class="float"><circle cx="270" cy="104" r="12" fill="#9a96a3" opacity=".6"/><circle cx="300" cy="90" r="16" fill="#9a96a3" opacity=".5"/></g>${T(290,232,'١٩٧٣',{z:16})}</g>
+<g data-s="3"><path d="M200 70L232 82V112Q232 138 200 152Q168 138 168 112V82Z" fill="var(--sea)" stroke="#2a2335" stroke-width="2.5"/><polygon points="${star(200,108,14,6)}" fill="var(--sun)"/>${T(200,176,'المقاومة الشعبية',{z:13})}${T(200,192,'والجيش والشرطة',{z:12})}</g>
+<g data-s="4">${tower(30,110,34,90,'#f0d9b5')}${tower(70,90,40,110)}${tower(116,120,30,80,'#d9cfe0')}${kid(60,236,.8)}${kid(100,236,.8,'var(--coral)')}${kid(140,236,.8,'var(--leaf)')}${pill(90,66,150,'رمز الصمود والتحدي','var(--coral)',12)}</g>`),
+lines:['وفيه مدن اتبنت من جديد بسبب أحداث مهمة. ومدينة السويس أحسن مثال.',
+'في حرب أكتوبر سنة ألف تسعمية تلاتة وسبعين، أجزاء من السويس اتضررت، ومباني كتير اتهدّت من القصف.',
+'بس المقاومة الشعبية، وقوات الجيش والشرطة، وقفوا بشجاعة، ومنعوا العدو إنه يدخل المدينة.',
+'وبعد ما الحرب خلصت بانتصار مصر، أهالي السويس اتعاونوا كلهم وبنوا مدينتهم من جديد، لحد ما رجعت مليانة حياة، ورمز للصمود والتحدي.'],
+q:'إيه نتيجة تعاون أهالي السويس بعد الحرب؟',a:'بنوا مدينتهم من جديد، لحد ما رجعت مليانة حياة، ورمز للصمود والتحدي.'},
+
+{u:2,l:L_2,lt:T2,t:'المواصلات اتطورت',art:svg(`
+<g data-s="1"><path d="M10 96Q200 20 390 96" stroke="#5a536b" stroke-width="8" fill="none"/>${[60,120,200,280,340].map(x=>`<path d="M${x} ${96-((x-200)**2<1?76:76-((x-200)**2)/474)}V112" stroke="#5a536b" stroke-width="4"/>`).join('')}<rect x="0" y="104" width="400" height="10" fill="#8a8a96"/>${T(200,40,'كباري وأنفاق ومحاور',{z:14,f:'#5a536b'})}</g>
+<g data-s="2"><g transform="translate(330,150)">${GL.bus}</g>${T(330,184,'الأتوبيس الترددي',{z:11})}<g transform="translate(210,150)">${metro(0,0,.9)}</g>${T(210,184,'مترو الأنفاق',{z:11})}<g transform="translate(92,150)">${GL.train}</g>${T(92,184,'القطار الكهربائي',{z:11})}</g>
+<g data-s="3">${box(110,196,180,58,'var(--leaf)','#e1f1d5')}${bike(150,228,.75)}${T(232,222,'العجلة',{z:14,f:'#2f6d33'})}${T(232,242,'صحة ومن غير تلوث',{z:11})}</g>`),
+lines:['ومن سنة ألفين أربعتاشر، مصر طوّرت المواصلات جامد: وسّعت الطرق، وعملت كباري وأنفاق ومحاور جديدة، زي محور روض الفرج، عشان تخفف الزحمة.',
+'ودخلت مواصلات حديثة، سريعة وآمنة ومش بتضر البيئة: مترو الأنفاق، والقطار الكهربائي، والأتوبيس الترددي.',
+'وكمان العجلة! مش بتلوّث البيئة، وبتحافظ على صحتنا وتقوّي عضلاتنا، ورخيصة، وبتقلل الزحمة.'],
+q:'اذكري فوايد العجلة.',a:'مش بتلوّث البيئة، وبتحافظ على صحتنا وتقوّي العضلات، واقتصادية ورخيصة، وبتقلل الزحمة.'},
+
+{u:2,l:L_2,lt:T2,t:'الأجهزة ونتايج التطور',art:svg(`
+<g data-s="1">${box(214,20,170,104,'var(--earth)','#f6ead0')}${T(299,42,'زمان',{z:15,f:'var(--earth)'})}<g transform="translate(250,86)">${GL.lamp}</g><g transform="translate(300,90)">${GL.phoneOld}</g><rect x="332" y="66" width="34" height="44" rx="4" fill="#fff" stroke="#2a2335" stroke-width="2"/><circle cx="349" cy="94" r="10" fill="#d5edf6" stroke="#2a2335" stroke-width="1.5"/></g>
+<g data-s="2">${box(16,20,170,104,'var(--sea)','#e3ecf6')}${T(101,42,'دلوقتي',{z:15,f:'var(--sea)'})}<g transform="translate(50,88) scale(.8)">${GL.bulb}</g><g transform="translate(100,86)">${GL.mobile}</g><g transform="translate(146,86)">${GL.watch}</g>${arrow(212,72,190,72,'var(--coral)','ahc',3)}</g>
+<g data-s="3">${box(214,140,170,106,'var(--leaf)','#e1f1d5')}${T(299,166,'نتايج إيجابية',{z:14,f:'#2f6d33'})}${T(299,194,'حياة أحسن',{z:13})}${T(299,218,'فرص شغل جديدة',{z:13})}</g>
+<g data-s="4">${box(16,140,170,106,'var(--coral)','#f9dcd6')}${T(101,166,'تحديات',{z:14,f:'#b23a26'})}${T(101,194,'غلا في المعيشة',{z:13})}${T(101,218,'تلوث أكتر',{z:13})}</g>`),
+lines:['وحتى الأجهزة اتطورت. زمان كان فيه لمبات الجاز، والغسالات والتلاجات القديمة، والتليفون الأرضي.',
+'النهارده عندنا اللمبات الكهربا، والغسالات الحديثة، والموبايل والساعة الذكية. وده سهّل حياتنا، وخلّانا نخلّص شغلنا أسرع.',
+'والتطور ليه نتايج حلوة: مستوى حياة الناس اتحسّن، وظهرت فرص شغل جديدة.',
+'بس ليه تحديات كمان: بعض تكاليف المعيشة غليت، والتلوث زاد. عشان كده لازم نوازن بين مزايا التطوير وتحدياته.'],
+q:'إيه النتايج الإيجابية لتطور مدينتنا؟ وإيه التحديات؟',a:'الإيجابية: مستوى حياة السكان اتحسّن، وظهرت فرص شغل جديدة. والتحديات: ارتفاع بعض تكاليف المعيشة، وزيادة التلوث.'},
+
+/* ===== U2 L3 ===== */
+{u:2,l:L_3,lt:T3,t:'يعني إيه أماكن خدمية؟',art:svg(`
+<g data-s="1">${T(200,36,'الأماكن الخدمية',{z:26,f:'var(--sea)'})}</g>
+<g data-s="2">${pill(200,76,260,'أماكن بتقدّم لنا خدمات','var(--coral)',14)}</g>
+<g data-s="3">${icoBox(338,150,'#c48a12',GL.school,'تعليمية',3,12)}${icoBox(246,150,'var(--coral)',GL.hosp,'صحية',3,12)}${icoBox(154,150,'var(--sea)',GL.police,'أمنية',3,12)}${icoBox(62,150,'var(--leaf)',GL.shop,'تجارية',3,12)}</g>
+<g data-s="4">${pill(200,240,280,'بتسهّل حياتنا وتلبّي احتياجاتنا','var(--leaf)',13)}</g>`.replace(/x="(\d+)" y="112" width="112"/g,(m,x)=>`x="${+x+12}" y="112" width="88"`)),
+lines:['يلا على الدرس التالت: الأماكن الخدمية في مدينتنا.',
+'الأماكن الخدمية هي أماكن معمولة عشان تقدّم للناس خدمات كتير ومتنوعة.',
+'زي الخدمات التعليمية، والصحية، والأمنية، والتجارية.',
+'وده عشان تسهّل حياتنا كل يوم، وتلبّي احتياجاتنا الأساسية.'],
+q:'يعني إيه الأماكن الخدمية؟',a:'أماكن معمولة عشان تقدّم خدمات متنوعة للناس، زي الخدمات التعليمية والصحية والأمنية والتجارية، عشان تسهّل حياتهم وتلبّي احتياجاتهم الأساسية.'},
+
+{u:2,l:L_3,lt:T3,t:'المدرسة: خدمات تعليمية',art:svg(`
+<g data-s="1"><g transform="translate(290,110) scale(2.4)">${GL.school}</g>${T(290,200,'خدمات تعليمية',{z:16,f:'#9a6a08'})}<g transform="translate(110,90) scale(1.6)">${G.book}</g>${T(110,140,'مكتبة المدرسة',{z:13})}</g>
+<g data-s="2">${pill(110,180,180,'نحافظ على الكتب والأدوات','var(--leaf)',12)}</g>
+<g data-s="3">${pill(110,214,180,'ما نكتبش على الحيطان','var(--coral)',12)}${pill(110,248,180,'نحترم المدرسين','var(--sea)',12)}</g>
+<g data-s="4">${pill(290,236,170,'الدولة بتبني المدارس','#9a6a08',12)}</g>`),
+lines:['أول مكان: المدرسة، وبتقدّم خدمات تعليمية. فيها بنتعلم ونمارس هواياتنا، وفي مكتبتها كتب تاريخ عن جدودنا المصريين القدماء.',
+'وواجبنا نحافظ على الكراسي والكتب والمكتبة وكل الأدوات، لأنها ملكنا كلنا.',
+'وما نكتبش على الحيطان، ونرمي الزبالة في مكانها، ونحترم المدرسين.',
+'والدولة بتبني المدارس والجامعات، وبتطوّرها.'],
+q:'إيه واجبك تجاه مدرستك؟',a:'أحافظ على الكراسي والكتب والأدوات، وما أكتبش على الحيطان، وأرمي الزبالة في مكانها، وأحترم المدرسين.'},
+
+{u:2,l:L_3,lt:T3,t:'المستشفى: خدمات صحية',art:svg(`
+<g data-s="1"><g transform="translate(290,86) scale(2)">${GL.hosp}</g>${T(290,152,'خدمات صحية',{z:16,f:'var(--coral)'})}${T(290,176,'الكشف والعلاج',{z:13})}</g>
+<g data-s="2">${pill(110,50,190,'نظافة وهدوء وإرشادات','var(--leaf)',12)}${pill(110,86,190,'نقدّر دور الدكاترة','var(--sea)',12)}</g>
+<g data-s="3"><rect x="40" y="116" width="40" height="60" rx="8" fill="#fff" stroke="#2a2335" stroke-width="2"/><path d="M52 136h16M60 128v16" stroke="var(--coral)" stroke-width="4"/>${T(130,150,'أدوية',{z:14})}</g>
+<g data-s="4"><rect x="20" y="196" width="360" height="48" rx="14" fill="#fff4d6" stroke="#c48a12" stroke-width="2.5"/>${T(200,226,'مبادرة ١٠٠ مليون صحة: الكشف بدري عن الأمراض',{z:13,f:'#9a6a08'})}</g>`),
+lines:['تاني مكان: المستشفى، وبتقدّم خدمات صحية، زي الكشف والعلاج.',
+'وواجبنا: نحافظ على نضافتها، ونبقى هاديين واحنا بنزور العيانين، ونسمع الإرشادات الصحية، ونقدّر دور الدكاترة.',
+'والدولة بتبني المستشفيات والوحدات الصحية، وبتوفّر الأدوية.',
+'وعملت مبادرات عشان تكشف عن الأمراض بدري، زي مبادرة مية مليون صحة.'],
+q:'إيه أهمية مبادرة ١٠٠ مليون صحة؟',a:'الكشف المبكر عن الأمراض.'},
+
+{u:2,l:L_3,lt:T3,t:'الشرطة والحماية المدنية',art:svg(`
+<g data-s="1"><g transform="translate(320,70) scale(1.6)">${GL.police}</g>${T(320,132,'خدمات أمنية',{z:15,f:'var(--sea)'})}</g>
+<g data-s="2">${pill(320,166,130,'تنظيم المرور','var(--sea)',12)}${pill(320,198,130,'النجدة','var(--sea)',12)}${pill(320,230,130,'الأوراق الرسمية','var(--sea)',12)}</g>
+<g data-s="3">${pill(130,40,200,'نحترمهم ونتعاون معاهم','var(--leaf)',12)}</g>
+<g data-s="4"><g transform="translate(110,150) scale(1.6)">${GL.fire}</g><g class="pulse"><g transform="translate(200,120)">${GL.flame}</g></g>${T(120,200,'الحماية المدنية',{z:15,f:'var(--coral)'})}${T(120,222,'حرايق · حوادث · زلازل',{z:12})}</g>`),
+lines:['تالت مكان: الشرطة، وبتقدّم خدمات أمنية. بتحفظ الأمن والنظام، وبتمسك اللي بيخالفوا القانون.',
+'وكمان بتنظّم المرور، وبتلحقنا في النجدة، وبتطلّع الأوراق الرسمية.',
+'وواجبنا نحترم رجال الشرطة ونتعاون معاهم، ونبعد عن أي حاجة خطر.',
+'والحماية المدنية بتطفي الحرايق، وبتنقذ الناس في حوادث الطرق ولما المباني تقع، وبتساعد اللي اتضرروا من الكوارث زي الزلازل.'],
+q:'مركز الحماية المدنية بيقدّم خدمات إيه؟',a:'خدمات أمنية: بيطفي الحرايق، وبينقذ الناس في الحوادث، وبيساعد المتضررين من الكوارث.'},
+
+{u:2,l:L_3,lt:T3,t:'السوق وأماكن تانية',art:svg(`
+<g data-s="1"><g transform="translate(300,80) scale(2)">${GL.shop}</g>${T(300,140,'خدمات تجارية',{z:15,f:'#2f6d33'})}</g>
+<g data-s="2">${pill(110,46,180,'نظافة وترشيد في الشرا','var(--leaf)',12)}</g>
+<g data-s="3">${pill(110,84,180,'مراقبة الأسعار','var(--sea)',12)}${pill(110,118,180,'سوق الجلود','var(--earth)',12)}</g>
+<g data-s="4">${box(16,160,368,90,'#7a5d0a','#fbf3e0')}<g transform="translate(330,200) scale(.8)">${GL.bank}</g>${T(330,240,'البنوك',{z:11})}<rect x="230" y="186" width="36" height="26" fill="#fff" stroke="#2a2335" stroke-width="2"/><path d="M230 186L248 200L266 186" fill="none" stroke="#2a2335" stroke-width="2"/>${T(248,240,'البريد',{z:11})}${mosque(160,208,.45)}${T(160,240,'أماكن العبادة',{z:11})}<circle cx="70" cy="200" r="16" fill="var(--sun)" stroke="#2a2335" stroke-width="2"/><path d="M58 196q12 10 24 0" stroke="#2a2335" stroke-width="2" fill="none"/>${T(70,240,'مراكز الشباب',{z:11})}</g>`),
+lines:['رابع مكان: الأسواق، وبتقدّم خدمات تجارية. منها بنشتري الأكل والهدوم والأدوات المدرسية.',
+'وواجبنا نحافظ على نضافة المكان، ونرشّد في الشرا، يعني نشتري اللي محتاجينه بس.',
+'والدولة بتراقب الأسعار عشان تمنع الغلا، وبتتأكد إن المنتجات صالحة وسليمة، وعملت أسواق متخصصة زي سوق الجلود.',
+'وفيه أماكن خدمية تانية كمان: أماكن العبادة، ومكاتب البريد، ومراكز الشباب، والبنوك.'],
+q:'ليه الدولة بتراقب الأسعار؟',a:'عشان تمنع الغلا، وتتأكد إن المنتجات صالحة وسليمة.'},
+
+/* ===== U2 L4 ===== */
+{u:2,l:L_4,lt:T4,t:'مدينة أخيتاتون',art:svg(`
+<rect x="0" y="0" width="400" height="260" rx="18" fill="#f6ead0"/>
+<g data-s="1">${T(200,32,'مدينتنا في المستقبل',{z:20,f:'var(--sea)'})}</g>
+<g data-s="2"><g transform="translate(330,120) scale(1.8)">${GL.obelisk}</g>${pill(330,200,140,'شطّار في التخطيط','var(--earth)',12)}</g>
+<g data-s="3"><path d="M90 50C100 100 80 160 96 250" stroke="var(--river)" stroke-width="12" fill="none"/>${T(60,240,'النيل',{z:12,f:'var(--sea)'})}<rect x="120" y="60" width="150" height="150" fill="#efe0bd" stroke="#2a2335" stroke-width="2"/>${T(195,230,'أخيتاتون · تل العمارنة',{z:13})}</g>
+<g data-s="4"><rect x="130" y="70" width="60" height="60" fill="#fde6d2" stroke="var(--coral)" stroke-width="2"/>${T(160,104,'سكن',{z:12,f:'var(--coral)'})}<rect x="200" y="70" width="60" height="60" fill="#e3ecf6" stroke="var(--sea)" stroke-width="2"/>${T(230,104,'ديني',{z:12,f:'var(--sea)'})}<rect x="130" y="140" width="130" height="60" fill="#fbecc8" stroke="#c48a12" stroke-width="2"/>${T(195,174,'الحكم والإدارة',{z:12,f:'#9a6a08'})}</g>`),
+lines:['يلا على الدرس الرابع: مدينتنا في المستقبل. بس الأول، تعالي نرجع لورا شوية.',
+'المصريين القدماء كانوا شاطرين جداً في تخطيط مدنهم.',
+'وأهم مثال مدينة أخيتاتون، اللي هي تل العمارنة في المنيا دلوقتي. بناها الملك إخناتون على الضفة الشرقية للنيل، من آلاف السنين.',
+'وكان فيها مناطق للسكن، ومناطق دينية، ومراكز للحكم والإدارة.'],
+q:'مين اللي بنى مدينة أخيتاتون؟ وهي فين دلوقتي؟',a:'الملك إخناتون، ومكانها دلوقتي تل العمارنة في محافظة المنيا.'},
+
+{u:2,l:L_4,lt:T4,t:'التخطيط لبناء المدن',art:svg(`
+<g data-s="1">${pill(200,28,320,'التخطيط: نفكّر قبل ما نبني','var(--sea)',14)}</g>
+<g data-s="2"><rect x="210" y="52" width="170" height="160" rx="14" fill="#f9dcd6" stroke="var(--coral)" stroke-width="3"/>${house(240,104,.8)}${factory(300,110,.7)}${house(350,104,.7,'#efd9a6')}<g transform="translate(262,168) scale(.7)">${GL.school}</g>${factory(336,178,.7)}${T(295,204,'من غير تخطيط',{z:14,f:'#b23a26'})}</g>
+<g data-s="3"><rect x="20" y="52" width="170" height="160" rx="14" fill="#e1f1d5" stroke="var(--leaf)" stroke-width="3"/><path d="M105 52V212M20 132H190" stroke="#cfc6b0" stroke-width="7"/>${house(50,110,.7)}${house(80,110,.7,'#efd9a6')}<g transform="translate(148,108) scale(.6)">${GL.school}</g>${tree(50,178,.8)}${tree(80,184,.7)}${factory(160,188,.6)}${T(105,204,'بتخطيط',{z:14,f:'#2f6d33'})}
+${pill(70,240,110,'منظمة وحلوة','var(--leaf)',11)}${pill(200,240,120,'زحمة وتلوث أقل','var(--sea)',11)}${pill(330,240,110,'خدمات ومرافق','var(--coral)',11)}</g>`),
+lines:['التخطيط لبناء المدن يعني إننا نفكّر قبلها، وننظّم هنستخدم الأرض إزاي، عشان نحسّن حياة الناس.',
+'تخيلي لو كل واحد بنى في أي حتة على مزاجه! ممكن المدرسة تيجي جنب المصنع، والشوارع تبقى زحمة.',
+'التخطيط الكويس بيخلّي المدينة منظمة وحلوة، وبيحل مشاكل زي الزحمة والتلوث، وبيوفّر المرافق والخدمات للسكان.'],
+q:'إيه أهمية التخطيط الجيد للمدن؟',a:'بيخلّي المدينة منظمة وأجمل، وبيحل مشاكل زي الزحمة والتلوث، وبيوفّر المرافق والخدمات للسكان.'},
+
+{u:2,l:L_4,lt:T4,t:'الحياة في المستقبل',art:svg(`
+<rect x="0" y="0" width="400" height="260" rx="18" fill="#e9f4fb"/>
+<g data-s="1">${T(200,30,'الحياة في المستقبل',{z:20,f:'var(--sea)'})}</g>
+<g data-s="2"><g class="fly" style="animation-duration:10s"><g transform="translate(0,64)">${GL.drone}</g></g>${car(320,110,1.1,'var(--leaf)')}${T(320,140,'عربية بتسوق نفسها',{z:11})}</g>
+<g data-s="3"><g transform="translate(320,196) scale(1.1)">${GL.tractor}</g>${T(320,240,'آلات زراعية حديثة',{z:11})}</g>
+<g data-s="4"><g transform="translate(200,196) scale(1.1)">${GL.ai}</g>${T(200,240,'مستشفى بالذكاء الاصطناعي',{z:11})}</g>
+<g data-s="5"><g transform="skewX(-20)">${[0,1,2].map(k=>`<rect x="${128+k*22}" y="170" width="20" height="14" fill="var(--sea)" stroke="#fff" stroke-width="1.5"/>`).join('')}</g><circle class="pulse" cx="60" cy="150" r="18" fill="var(--sun)"/>${T(84,240,'طاقة شمسية',{z:11})}</g>`),
+lines:['غمّضي عينيكي، وتخيلي الحياة في المستقبل.',
+'عربيات بتسوق نفسها ومش بتضر البيئة، وطيارات صغيرة بتوصّل الطلبات لحد البيت.',
+'والفلاحين بيستخدموا آلات حديثة، بتخلّي الزراعة أسرع وأسهل، وبتوفّر المية، وبتزوّد الإنتاج.',
+'والمستشفيات فيها أجهزة بالذكاء الاصطناعي، بتعرف المرض وتعالجه في وقت قصير.',
+'والألواح الشمسية بتحوّل نور الشمس لكهربا، تشغّل النور والأجهزة والعربيات الكهربا. وفي المدن الساحلية، العربيات والمراكب بتمشي بالطاقة الشمسية.'],
+q:'إيه نتايج الاعتماد على الطاقة الشمسية؟',a:'بتشغّل النور والأجهزة والعربيات الكهربا.'},
+
+{u:2,l:L_4,lt:T4,t:'دورنا وقيمنا',art:svg(`
+<g data-s="1">${kid(200,110,1.6)}${T(200,30,'دورنا في مدينة المستقبل',{z:16,f:'var(--sea)'})}</g>
+<g data-s="2">${pill(330,80,130,'التكنولوجيا صح','var(--sea)',12)}${pill(330,116,130,'نحترم القوانين','var(--coral)',12)}${pill(70,98,120,'نجتهد في المذاكرة','var(--leaf)',11)}</g>
+<g data-s="3">${['التدين','الانتماء','الترابط الأسري','الكرم','التعاون','الاحترام','التسامح'].map((v,k)=>pill(52+(k%4)*98,190+Math.floor(k/4)*36,90,v,['#7a5d0a','var(--coral)','var(--sea)','var(--leaf)','var(--earth)','#5a536b','var(--river)'][k],12)).join('')}</g>`),
+lines:['وإحنا كمان لينا دور مهم عشان نبني مدينة المستقبل.',
+'نحسن استخدام التكنولوجيا، ونحترم القوانين، ونجتهد في المذاكرة.',
+'ونحافظ على القيم الحلوة اللي اتعلمناها من جدودنا: التدين، والانتماء للوطن، والترابط الأسري، والكرم، والتعاون، والاحترام، والتسامح.'],
+q:'لما بنخلّص الشغل مع بعض وبنساعد بعض، دي قيمة إيه؟',a:'التعاون.'},
+
+/* ===== U2 L5 ===== */
+{u:2,l:L_5,lt:T5,t:'محافظات مصر',art:svg(`
+<g data-s="1">${T(200,24,'أين تقع محافظتي؟',{z:20,f:'var(--sea)'})}</g>
+<g data-s="2"><g transform="translate(110,30) scale(.68)">${egyptBig(`<path d="M60 66L196 62L262 58L270 100L286 160L300 250M60 120H340M130 66V250M60 180H200M196 62L196 250M240 150H340" stroke="#fff" stroke-width="3" fill="none"/>`)}</g></g>
+<g data-s="3">${pill(70,70,110,'٢٧ محافظة','var(--coral)',15)}</g>
+<g data-s="4">${pill(70,112,120,'مراكز أو أحياء','var(--sea)',12)}</g>
+<g data-s="5"><circle class="pulse" cx="170" cy="150" r="20" fill="none" stroke="var(--leaf)" stroke-width="4"/>${pill(70,190,120,'الأكبر: الوادي الجديد','var(--leaf)',10)}<circle class="pulse" cx="232" cy="68" r="9" fill="none" stroke="var(--coral)" stroke-width="3"/>${pill(330,52,110,'الأصغر: دمياط','var(--coral)',11)}</g>`),
+lines:['يلا على الدرس الخامس: أين تقع محافظتي؟',
+'مصر مساحتها كبيرة، عشان كده اتقسمت لمحافظات، عشان إدارتها وتنظيم شؤونها يبقى أسهل.',
+'ومصر فيها سبعة وعشرين محافظة، وبين كل محافظة والتانية حدود إدارية.',
+'والمحافظة جزء من الدولة، فيها مجموعة من المراكز أو الأحياء.',
+'وأكبر محافظة في المساحة هي الوادي الجديد، وأصغر محافظة هي دمياط.'],
+q:'إيه أكبر محافظة في مصر مساحةً؟ وإيه أصغرها؟',a:'الأكبر الوادي الجديد، والأصغر دمياط.'},
+
+{u:2,l:L_5,lt:T5,t:'تصنيف المحافظات',art:svg(egyptBig(`
+<g data-s="2"><path d="M100 66Q150 56 196 64Q230 54 262 60L240 112H140Z" fill="#7fb069" opacity=".75"/>${T(196,92,'الوجه البحري',{z:14,f:'#1f4d22'})}</g>
+<g data-s="3"><path d="M178 114H214L222 200L214 250H196L188 190Z" fill="#e2a65a" opacity=".85"/>${T(232,192,'الوجه القبلي',{z:14,f:'#7a3d0a',a:'start'})}</g>
+<g data-s="4"><path d="M64 70H130L170 120V250H64Z" fill="#d9b8f0" opacity=".6"/><path d="M262 60L286 100L272 120L264 84Z" fill="#d9b8f0" opacity=".85"/>${T(112,170,'الحدود',{z:13,f:'#5b2a86'})}${T(112,188,'الصحراوية',{z:13,f:'#5b2a86'})}</g>
+<g data-s="1"></g>`)),
+lines:['المحافظات بتتقسم لتلات مجموعات.',
+'محافظات الوجه البحري، زي القاهرة، والإسكندرية، والشرقية، والمنوفية، والبحيرة.',
+'ومحافظات الوجه القبلي، زي الجيزة، والفيوم، والمنيا، وقنا، وأسوان.',
+'ومحافظات الحدود الصحراوية: شمال سينا، وجنوب سينا، والبحر الأحمر، والوادي الجديد، ومطروح.'],
+q:'صح ولا غلط: الوادي الجديد من محافظات الوجه البحري.',a:'غلط! الوادي الجديد من محافظات الحدود الصحراوية.'},
+
+{u:2,l:L_5,lt:T5,t:'عاصمة مصر',art:svg(`
+<g data-s="1">${pill(200,24,280,'العاصمة: مقر الحكم والإدارة','var(--sea)',13)}</g>
+<g data-s="2"><g transform="translate(-30,30) scale(.78)">${egyptBig(`<circle class="pulse" cx="194" cy="90" r="14" fill="var(--coral)" opacity=".35"/><circle cx="194" cy="90" r="7" fill="var(--coral)" stroke="#fff" stroke-width="2"/>${T(182,96,'القاهرة',{z:16,f:'var(--coral)',a:'end'})}`)}</g>${pill(320,80,140,'جوهرة الشرق','var(--coral)',12)}${pill(320,114,150,'مدينة الألف مِدنة','#7a5d0a',12)}</g>
+<g data-s="3">${mosque(310,186,.62)}${T(310,214,'شكلها الأثري',{z:11})}</g>
+<g data-s="4"><circle cx="134" cy="100" r="6" fill="var(--sea)" stroke="#fff" stroke-width="2"/>${pill(220,246,300,'العاصمة الإدارية: شرق القاهرة','var(--sea)',12)}</g>`),
+lines:['كل دولة ليها عاصمة، وهي المقر الرسمي للحكم والإدارة.',
+'والقاهرة من أقدم العواصم في العالم، اتأسست من أكتر من ألف سنة، واشتهرت بأسامي زي: جوهرة الشرق، ومدينة الألف مِدنة.',
+'والدولة بتطوّرها، وفي نفس الوقت بتحافظ على شكلها الأثري والمعماري.',
+'والعاصمة الإدارية الجديدة بتقع شرق محافظة القاهرة. بتعتمد على التكنولوجيا الحديثة والطاقة النضيفة، واتنقلت ليها الوزارات والمصالح الحكومية.'],
+q:'صح ولا غلط: العاصمة الإدارية الجديدة بتقع غرب القاهرة.',a:'غلط! العاصمة الإدارية الجديدة بتقع شرق محافظة القاهرة.'},
+
+{u:2,l:L_5,lt:T5,t:'شعار المحافظة',art:svg(`
+<g data-s="1"><path d="M200 26L262 46V118Q262 168 200 194Q138 168 138 118V46Z" fill="#fff" stroke="#2a2335" stroke-width="3"/><path d="M200 38L252 56V116Q252 158 200 182Q148 158 148 116V56Z" fill="#e3ecf6"/>${pill(70,60,110,'نشاط السكان','var(--leaf)',12)}${pill(70,96,110,'التاريخ','var(--earth)',12)}</g>
+<g data-s="2">${pill(330,60,120,'مبنى المحافظة','var(--sea)',11)}${pill(330,96,120,'العيد القومي','var(--coral)',11)}</g>
+<g data-s="3"><circle class="pulse" cx="200" cy="100" r="24" fill="var(--sun)" opacity=".9"/>${mosque(196,148,.7)}<rect x="164" y="166" width="72" height="16" fill="#fff" stroke="#2a2335" stroke-width="1.5"/>${T(200,179,'القاهرة',{z:11})}</g>
+<g data-s="4"><rect x="40" y="206" width="320" height="44" rx="12" fill="#fff4d6" stroke="#c48a12" stroke-width="2"/>${T(200,226,'عيد القاهرة القومي: ٦ يوليو',{z:13,f:'#9a6a08'})}${T(200,243,'جوهر الصقلي وضع حجر الأساس سنة ٩٦٩م',{z:11})}</g>`),
+lines:['كل محافظة ليها شعار خاص بيها. شعار المحافظة هو راية بتعبّر عن نشاط سكانها، أو جزء من تاريخها.',
+'وبيترفع على مبنى المحافظة، والمؤسسات الحكومية، وفي المناسبات الوطنية، زي العيد القومي للمحافظة.',
+'شعار القاهرة فيه الجامع الأزهر، ووراه شمس ساطعة، بتعبّر إن الأزهر منارة الإسلام في العالم، ومكتوب تحته: القاهرة.',
+'وعيد القاهرة القومي يوم ستة يوليو، ذكرى لما القائد جوهر الصقلي حط حجر الأساس للقاهرة، سنة تسعمية تسعة وستين ميلادي.'],
+q:'ليه فيه قرص شمس في شعار محافظة القاهرة؟',a:'بيعبّر إن الجامع الأزهر منارة الإسلام في العالم.'},
+
+/* ===== U3 L1 ===== */
+{u:3,l:L_1,lt:TF,t:'العلم رمز الوطن',art:svg(`
+<g data-s="1"><path d="M90 250V30" stroke="#5a536b" stroke-width="5"/><circle cx="90" cy="28" r="6" fill="var(--sun)"/><g class="wave">${miniFlag(93,36,150,96,eagle(75,48,1.2))}</g></g>
+<g data-s="2">${kid(280,230,1.2)}${kid(330,230,1.2,'var(--coral)')}${kid(370,232,1.05,'var(--leaf)')}${T(326,150,'بلادي بلادي',{z:15,f:'var(--coral)'})}</g>
+<g data-s="3">${pill(300,40,170,'رمز الدولة وتاريخها وشعبها','var(--sea)',11)}${pill(300,76,170,'كرامتنا ووحدتنا','var(--coral)',12)}</g>
+<g data-s="4">${pill(180,160,100,'المؤتمرات','#5a536b',11)}${pill(180,192,100,'الوزارات','#5a536b',11)}${pill(180,224,120,'القطارات والطيارات','#5a536b',10)}</g>`),
+lines:['يا سلام عليكي! خلّصنا الوحدة التانية، ودلوقتي هنبدأ الوحدة التالتة: مصر وطننا. وأول درس: علم وطننا مصر.',
+'كل يوم الصبح في الطابور، بنحيّي العلم ونغني النشيد الوطني: بلادي بلادي.',
+'علم الدولة رمز ليها، بيمثلها، وبيعبّر عن تاريخها وشعبها. وهو مش مجرد ألوان، ده رمز لكرامتنا ووحدتنا وحبنا لوطننا.',
+'وبيترفع في المناسبات الرسمية والمؤتمرات، والوزارات والمؤسسات الحكومية، والأماكن السياحية والأثرية، ووسايل المواصلات زي القطارات والطيارات.'],
+q:'يعني إيه علم الدولة؟',a:'رمز للدولة بيمثلها، وبيعبّر عن تاريخها وشعبها.'},
+
+{u:3,l:L_1,lt:TF,t:'الرايات عند المصريين القدماء',art:svg(`
+<rect x="0" y="0" width="400" height="260" rx="18" fill="#f6ead0"/>
+<g data-s="1">${banner(170,70)}${banner(200,64,'var(--sea)')}${banner(230,70,'var(--leaf)')}${T(200,24,'لكل إقليم راية ورمز',{z:14,f:'var(--earth)'})}</g>
+<g data-s="2"><circle cx="320" cy="120" r="54" fill="#e1f1d5" stroke="var(--leaf)" stroke-width="3"/>${papyrus(320,112,1.4)}${T(320,194,'مملكة الشمال',{z:14,f:'#2f6d33'})}${T(320,212,'نبات البردي',{z:13})}</g>
+<g data-s="3"><circle cx="80" cy="120" r="54" fill="#e3f1fb" stroke="var(--river)" stroke-width="3"/>${lotus(80,116,1.4)}${T(80,194,'مملكة الجنوب',{z:14,f:'var(--river)'})}${T(80,212,'زهرة اللوتس',{z:13})}</g>
+<g data-s="4"><g transform="translate(170,170)">${GL.obelisk}</g><g transform="translate(222,176)">${GL.boat}</g>${pill(200,240,200,'في الاحتفالات والمعارك','#7a5d0a',12)}</g>`),
+lines:['المصريين القدماء كانوا من أوائل الشعوب اللي استخدمت الرايات، عشان يميّزوا أقاليمهم ومدنهم. وكل إقليم كان ليه رمز خاص على رايته.',
+'ومصر زمان كانت مملكتين: مملكة الشمال، وشعارها نبات البردي.',
+'ومملكة الجنوب، وشعارها زهرة اللوتس.',
+'والرايات ظهرت على حيطان المعابد والمسلات والمراكب. والملوك استخدموها في الاحتفالات والمعارك، عشان يميّزوا جيوشهم ويشجعوا الجنود.'],
+q:'ليه ملوك مصر القديمة استخدموا الرايات في المعارك؟',a:'عشان يميّزوا جيوشهم، ويشجعوا الجنود على القتال.'},
+
+{u:3,l:L_1,lt:TF,t:'ألوان علم مصر',art:svg(`
+<g data-s="1"><rect x="40" y="40" width="200" height="180" fill="none" stroke="#2a2335" stroke-width="3"/></g>
+<g data-s="2"><rect x="40" y="40" width="200" height="60" fill="#ce1126"/>${T(250,76,'دم الشهدا',{z:15,f:'#ce1126',a:'start'})}</g>
+<g data-s="3"><rect x="40" y="100" width="200" height="60" fill="#fff"/>${T(250,136,'النقاء والرخاء والسلام',{z:13,a:'start'})}</g>
+<g data-s="4"><rect x="40" y="160" width="200" height="60" fill="#111"/>${T(250,196,'فترات الاستعمار',{z:14,a:'start'})}</g>
+<g data-s="5"><g class="pulse">${eagle(140,128,1.9)}</g>${T(250,240,'النسر الدهبي: القوة',{z:13,f:'#9a6a08',a:'start'})}${T(140,250,'نسر صلاح الدين',{z:11,f:'var(--muted)'})}</g>
+<rect x="40" y="40" width="200" height="180" fill="none" stroke="#2a2335" stroke-width="3"/>`),
+lines:['علم مصر مستطيل بالعرض، وفيه تلات ألوان.',
+'الأحمر فوق، وبيرمز لدم الشهدا اللي ضحّوا عشان الوطن.',
+'الأبيض في النص، وبيرمز للنقاء والرخاء والسلام.',
+'الأسود تحت، وبيرمز لفترات الاستعمار اللي مرّت بيها مصر.',
+'وفي النص نسر لونه أصفر دهبي، رمز للقوة، ومأخوذ من نسر القائد صلاح الدين الأيوبي. ومكتوب على قاعدته: جمهورية مصر العربية.'],
+q:'اللون اللي بيرمز لفترات الاستعمار في علم مصر هو إيه؟',a:'اللون الأسود.'},
+
+{u:3,l:L_1,lt:TF,t:'العلم اتغيّر إزاي؟',art:svg(`
+<g data-s="1"><path d="M20 130H384" stroke="#2a2335" stroke-width="3" marker-end="url(#ah)"/></g>
+<g data-s="2">${miniFlag(300,40,80,52,eagle(40,26,.6)+crescent(52,22,5))}${T(340,112,'ثورة يوليو',{z:12})}${T(340,154,'١٩٥٢ - ١٩٥٨',{z:11,f:'var(--muted)'})}</g>
+<g data-s="3">${miniFlag(210,40,80,52,`<polygon points="${star(26,26,6,2.6)}" fill="#2a9d4b"/><polygon points="${star(54,26,6,2.6)}" fill="#2a9d4b"/>`)}${T(250,112,'الجمهورية العربية',{z:11})}${T(250,126,'المتحدة',{z:11})}${T(250,154,'١٩٥٨ - ١٩٧١',{z:11,f:'var(--muted)'})}</g>
+<g data-s="4">${miniFlag(120,40,80,52,hawk(40,26,.75))}${T(160,112,'اتحاد الجمهوريات',{z:11})}${T(160,126,'العربية',{z:11})}${T(160,154,'١٩٧١ - ١٩٨٤',{z:11,f:'var(--muted)'})}</g>
+<g data-s="5"><g class="pulse">${miniFlag(30,40,80,52,eagle(40,26,.75))}</g>${T(70,112,'علم مصر الحالي',{z:12,f:'var(--coral)'})}${T(70,154,'من ١٩٨٤',{z:11,f:'var(--muted)'})}</g>
+<g data-s="1">${pill(200,214,300,'الدول بتغيّر أعلامها مع الأحداث المهمة','var(--sea)',12)}</g>`),
+lines:['الدول ممكن تغيّر أعلامها لما يحصل أحداث مهمة. وعلم مصر اتغيّر كذا مرة.',
+'أولاً: علم ثورة يوليو، من سنة ألف تسعمية اتنين وخمسين، لسنة ألف تسعمية تمانية وخمسين.',
+'بعدين: علم الجمهورية العربية المتحدة، لما مصر وسوريا اتحدوا، وكان فيه نجمتين.',
+'بعدين: علم اتحاد الجمهوريات العربية، بين مصر وسوريا وليبيا، وكان فيه صقر.',
+'وأخيراً: علم مصر الحالي، من سنة ألف تسعمية أربعة وتمانين، لحد النهارده.'],
+q:'رتّبي أعلام مصر من الأقدم للأحدث.',a:'علم ثورة يوليو، وبعدين علم الجمهورية العربية المتحدة، وبعدين علم اتحاد الجمهوريات العربية، وأخيراً علم مصر الحالي.'},
+
+{u:3,l:L_1,lt:TF,t:'واجبنا تجاه العلم',art:svg(`${confetti()}
+<g data-s="1"><path d="M200 250V40" stroke="#5a536b" stroke-width="5"/><g class="wave">${miniFlag(203,46,120,76,eagle(60,38,1))}</g></g>
+<g data-s="2">${kid(130,236,1.3)}${pill(90,60,140,'نحترمه ونرفعه بفخر','var(--leaf)',12)}</g>
+<g data-s="3"><g transform="translate(320,190)"><circle r="34" fill="#fff" stroke="var(--coral)" stroke-width="4"/><path d="M-14 6l18-20 8 8-18 20z" fill="var(--sun)" stroke="#2a2335" stroke-width="1.5"/><path d="M-24 24L24-24" stroke="var(--coral)" stroke-width="5"/></g>${T(320,246,'ما نكتبش ولا نرسمش عليه',{z:11,f:'#b23a26'})}</g>
+<g data-s="4"><polygon class="pulse" points="${star(70,150,26,11)}" fill="var(--sun)" stroke="#2a2335" stroke-width="2"/></g>`),
+lines:['وإحنا كلنا لينا واجب تجاه علمنا.',
+'نحافظ عليه، ونقف باحترام واحنا بنحيّيه، ونرفعه عالي بفخر واعتزاز.',
+'وما نكتبش عليه، وما نرسمش عليه، وما نرفعهوش وهو بايظ أو مقطوع، وما نرميهوش على الأرض أو نهمله أبداً.',
+'برافو عليكي يا بطلة! كده خلّصنا أول درس في الوحدة التالتة.'],
+q:'صح ولا غلط: ينفع نرسم على علم مصر عشان نزيّنه.',a:'غلط! ما ينفعش نكتب أو نرسم على العلم، لأنه رمز وطننا.'}
+];
+scenes.push(...U2);
+
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const Q_IN=['يلا يا شاطرة، عندي ليكي سؤال.','سؤال صغير، ركّزي معايا.','وقت السؤال! يلا نشوف.'];
 const Q_OUT=['فكّري براحتك، معاكي تلاتين ثانية.','خدي وقتك وفكّري، وقوليلي الإجابة بصوت عالي.'];
 const A_IN=['يلا نعرف الإجابة.','تعالي نشوف قلتي صح ولا لأ.','شوفي بقى الإجابة.'];
 const A_OUT=['برافو عليكي!','لو قلتي كده، تبقي شاطرة جداً!','جميل قوي!'];
 
-const AUD={"0": {"e": "audio/s1-e.mp3", "q": "audio/s1-q.mp3", "a": "audio/s1-a.mp3", "b": [7.79, 16.18, 22.66, 31.31, 37.44, 45.01]}, "1": {"e": "audio/s2-e.mp3", "q": "audio/s2-q.mp3", "a": "audio/s2-a.mp3", "b": [3.67, 9.21, 15.92, 22.24, 28.22]}, "2": {"e": "audio/s3-e.mp3", "q": "audio/s3-q.mp3", "a": "audio/s3-a.mp3", "b": [9.73, 13.17, 17.74, 19.67, 22.21]}, "3": {"e": "audio/s4-e.mp3", "q": "audio/s4-q.mp3", "a": "audio/s4-a.mp3", "b": [5.21, 11.25, 14.42, 22.07]}, "4": {"e": "audio/s5-e.mp3", "q": "audio/s5-q.mp3", "a": "audio/s5-a.mp3", "b": [5.37, 13.32, 16.26, 20.27]}, "5": {"e": "audio/s6-e.mp3", "q": "audio/s6-q.mp3", "a": "audio/s6-a.mp3", "b": [3.02, 10.92, 14.06, 18.13]}, "6": {"e": "audio/s7-e.mp3", "q": "audio/s7-q.mp3", "a": "audio/s7-a.mp3", "b": [8.62, 13.09, 19.29]}, "7": {"e": "audio/s8-e.mp3", "q": "audio/s8-q.mp3", "a": "audio/s8-a.mp3", "b": [7.09, 13.11, 21.01, 27.69]}, "8": {"e": "audio/s9-e.mp3", "q": "audio/s9-q.mp3", "a": "audio/s9-a.mp3", "b": [5.29, 9.25, 16.66, 18.44]}, "9": {"e": "audio/s10-e.mp3", "q": "audio/s10-q.mp3", "a": "audio/s10-a.mp3", "b": [6.37, 9.82, 14.17]}, "10": {"e": "audio/s11-e.mp3", "q": "audio/s11-q.mp3", "a": "audio/s11-a.mp3", "b": [7.49, 11.66, 16.6, 22.15, 25.94, 28.93]}, "11": {"e": "audio/s12-e.mp3", "q": "audio/s12-q.mp3", "a": "audio/s12-a.mp3", "b": [4.21, 8.99, 12.89, 16.57]}, "12": {"e": "audio/s13-e.mp3", "q": "audio/s13-q.mp3", "a": "audio/s13-a.mp3", "b": [3.91, 10.57, 19.88, 23.75, 32.62]}, "13": {"e": "audio/s14-e.mp3", "q": "audio/s14-q.mp3", "a": "audio/s14-a.mp3", "b": [2.14, 9.1, 12.51, 13.85]}, "14": {"e": "audio/s15-e.mp3", "q": "audio/s15-q.mp3", "a": "audio/s15-a.mp3", "b": [7.04, 11.79, 18.25]}, "15": {"e": "audio/s16-e.mp3", "q": "audio/s16-q.mp3", "a": "audio/s16-a.mp3", "b": [8.0, 13.06, 19.25, 21.75]}, "16": {"e": "audio/s17-e.mp3", "q": "audio/s17-q.mp3", "a": "audio/s17-a.mp3", "b": [7.05, 15.04]}, "17": {"e": "audio/s18-e.mp3", "q": "audio/s18-q.mp3", "a": "audio/s18-a.mp3", "b": [5.54, 10.52, 15.83]}, "18": {"e": "audio/s19-e.mp3", "q": "audio/s19-q.mp3", "a": "audio/s19-a.mp3", "b": [4.02, 12.27]}};
+const AUD={"0": {"e": "audio/s1-e.mp3", "q": "audio/s1-q.mp3", "a": "audio/s1-a.mp3", "b": [7.79, 16.18, 22.66, 31.31, 37.44, 45.01]}, "1": {"e": "audio/s2-e.mp3", "q": "audio/s2-q.mp3", "a": "audio/s2-a.mp3", "b": [3.67, 9.21, 15.92, 22.24, 28.22]}, "2": {"e": "audio/s3-e.mp3", "q": "audio/s3-q.mp3", "a": "audio/s3-a.mp3", "b": [9.73, 13.17, 17.74, 19.67, 22.21]}, "3": {"e": "audio/s4-e.mp3", "q": "audio/s4-q.mp3", "a": "audio/s4-a.mp3", "b": [5.21, 11.25, 14.42, 22.07]}, "4": {"e": "audio/s5-e.mp3", "q": "audio/s5-q.mp3", "a": "audio/s5-a.mp3", "b": [5.37, 13.32, 16.26, 20.27]}, "5": {"e": "audio/s6-e.mp3", "q": "audio/s6-q.mp3", "a": "audio/s6-a.mp3", "b": [3.02, 10.92, 14.06, 18.13]}, "6": {"e": "audio/s7-e.mp3", "q": "audio/s7-q.mp3", "a": "audio/s7-a.mp3", "b": [8.62, 13.09, 19.29]}, "7": {"e": "audio/s8-e.mp3", "q": "audio/s8-q.mp3", "a": "audio/s8-a.mp3", "b": [7.09, 13.11, 21.01, 27.69]}, "8": {"e": "audio/s9-e.mp3", "q": "audio/s9-q.mp3", "a": "audio/s9-a.mp3", "b": [5.29, 9.25, 16.66, 18.44]}, "9": {"e": "audio/s10-e.mp3", "q": "audio/s10-q.mp3", "a": "audio/s10-a.mp3", "b": [6.37, 9.82, 14.17]}, "10": {"e": "audio/s11-e.mp3", "q": "audio/s11-q.mp3", "a": "audio/s11-a.mp3", "b": [7.49, 11.66, 16.6, 22.15, 25.94, 28.93]}, "11": {"e": "audio/s12-e.mp3", "q": "audio/s12-q.mp3", "a": "audio/s12-a.mp3", "b": [4.21, 8.99, 12.89, 16.57]}, "12": {"e": "audio/s13-e.mp3", "q": "audio/s13-q.mp3", "a": "audio/s13-a.mp3", "b": [3.91, 10.57, 19.88, 23.75, 32.62]}, "13": {"e": "audio/s14-e.mp3", "q": "audio/s14-q.mp3", "a": "audio/s14-a.mp3", "b": [2.14, 9.1, 12.51, 13.85]}, "14": {"e": "audio/s15-e.mp3", "q": "audio/s15-q.mp3", "a": "audio/s15-a.mp3", "b": [7.04, 11.79, 18.25]}, "15": {"e": "audio/s16-e.mp3", "q": "audio/s16-q.mp3", "a": "audio/s16-a.mp3", "b": [8.0, 13.06, 19.25, 21.75]}, "16": {"e": "audio/s17-e.mp3", "q": "audio/s17-q.mp3", "a": "audio/s17-a.mp3", "b": [7.05, 15.04]}, "17": {"e": "audio/s18-e.mp3", "q": "audio/s18-q.mp3", "a": "audio/s18-a.mp3", "b": [5.54, 10.52, 15.83]}, "18": {"e": "audio/s19-e.mp3", "q": "audio/s19-q.mp3", "a": "audio/s19-a.mp3", "b": [4.02, 12.27]}, "19": {"e": "audio/s20-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s20-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain1.mp3", "audio/s20-a.mp3", "audio/p-aout1.mp3"], "b": [7.05, 18.65, 25.02, 32.97]}, "20": {"e": "audio/s21-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s21-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain2.mp3", "audio/s21-a.mp3", "audio/p-aout2.mp3"], "b": [2.9, 6.58, 11.32, 15.58]}, "21": {"e": "audio/s22-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s22-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain0.mp3", "audio/s22-a.mp3", "audio/p-aout0.mp3"], "b": [6.51, 13.35, 21.61, 28.1, 35.69]}, "22": {"e": "audio/s23-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s23-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain1.mp3", "audio/s23-a.mp3", "audio/p-aout1.mp3"], "b": [5.7, 14.0]}, "23": {"e": "audio/s24-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s24-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain2.mp3", "audio/s24-a.mp3", "audio/p-aout2.mp3"], "b": [4.09, 12.8, 17.66]}, "24": {"e": "audio/s25-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s25-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain0.mp3", "audio/s25-a.mp3", "audio/p-aout0.mp3"], "b": [4.03, 7.66, 11.03, 15.81]}, "25": {"e": "audio/s26-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s26-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain1.mp3", "audio/s26-a.mp3", "audio/p-aout1.mp3"], "b": [5.68, 13.31, 19.99]}, "26": {"e": "audio/s27-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s27-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain2.mp3", "audio/s27-a.mp3", "audio/p-aout2.mp3"], "b": [11.07, 19.4]}, "27": {"e": "audio/s28-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s28-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain0.mp3", "audio/s28-a.mp3", "audio/p-aout0.mp3"], "b": [6.8, 17.35, 22.75]}, "28": {"e": "audio/s29-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s29-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain1.mp3", "audio/s29-a.mp3", "audio/p-aout1.mp3"], "b": [4.34, 10.18, 14.75]}, "29": {"e": "audio/s30-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s30-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain2.mp3", "audio/s30-a.mp3", "audio/p-aout2.mp3"], "b": [10.07, 16.26, 21.19]}, "30": {"e": "audio/s31-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s31-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain0.mp3", "audio/s31-a.mp3", "audio/p-aout0.mp3"], "b": [5.48, 13.87, 18.23]}, "31": {"e": "audio/s32-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s32-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain1.mp3", "audio/s32-a.mp3", "audio/p-aout1.mp3"], "b": [7.64, 12.55, 17.99]}, "32": {"e": "audio/s33-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s33-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain2.mp3", "audio/s33-a.mp3", "audio/p-aout2.mp3"], "b": [7.68, 13.62, 22.12]}, "33": {"e": "audio/s34-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s34-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain0.mp3", "audio/s34-a.mp3", "audio/p-aout0.mp3"], "b": [6.6, 10.6, 20.4]}, "34": {"e": "audio/s35-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s35-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain1.mp3", "audio/s35-a.mp3", "audio/p-aout1.mp3"], "b": [7.39, 14.17]}, "35": {"e": "audio/s36-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s36-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain2.mp3", "audio/s36-a.mp3", "audio/p-aout2.mp3"], "b": [3.28, 9.38, 16.44, 22.09]}, "36": {"e": "audio/s37-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s37-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain0.mp3", "audio/s37-a.mp3", "audio/p-aout0.mp3"], "b": [4.1, 9.26]}, "37": {"e": "audio/s38-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s38-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain1.mp3", "audio/s38-a.mp3", "audio/p-aout1.mp3"], "b": [3.96, 10.59, 16.11, 20.46]}, "38": {"e": "audio/s39-e.mp3", "q": ["audio/p-qin2.mp3", "audio/s39-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain2.mp3", "audio/s39-a.mp3", "audio/p-aout2.mp3"], "b": [2.69, 9.14, 15.14]}, "39": {"e": "audio/s40-e.mp3", "q": ["audio/p-qin0.mp3", "audio/s40-q.mp3", "audio/p-qout1.mp3"], "a": ["audio/p-ain0.mp3", "audio/s40-a.mp3", "audio/p-aout0.mp3"], "b": [4.39, 14.13, 18.93]}, "40": {"e": "audio/s41-e.mp3", "q": ["audio/p-qin1.mp3", "audio/s41-q.mp3", "audio/p-qout0.mp3"], "a": ["audio/p-ain1.mp3", "audio/s41-a.mp3", "audio/p-aout1.mp3"], "b": [7.32, 14.11, 23.84]}, "41": {"e": "audio/s42-e.mp3", "q": "audio/s42-q.mp3", "a": "audio/s42-a.mp3", "b": [14.42, 22.96, 37.94]}, "42": {"e": "audio/s43-e.mp3", "q": "audio/s43-q.mp3", "a": "audio/s43-a.mp3", "b": [14.99, 22.98, 28.58]}, "43": {"e": "audio/s44-e.mp3", "q": "audio/s44-q.mp3", "a": "audio/s44-a.mp3", "b": [6.28, 13.04, 19.12, 25.84]}, "44": {"e": "audio/s45-e.mp3", "q": "audio/s45-q.mp3", "a": "audio/s45-a.mp3", "b": [9.54, 20.67, 30.33, 39.67]}, "45": {"e": "audio/s46-e.mp3", "q": "audio/s46-q.mp3", "a": "audio/s46-a.mp3", "b": [5.05, 13.99, 25.87]}};
 let cur=null;
 /* ---------- player ---------- */
 const $=id=>document.getElementById(id);
@@ -651,14 +1052,16 @@ const synth=window.speechSynthesis;
 function toast(msg,ms=4000){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,ms)}
 const FEM=/salma|zariyah|hoda|laila|layla|mariam|maryam|amany|amira|fatima|rana|sana|noura|hala|lana|zahra|dalia|female/i;
 const MALE=/shakir|hamed|maged|majed|naayf|tarik|tarek|hamdan|omar|fahed|moaz|bassel|saleh|rami|taim|ahmed|\bali\b|\bmale\b/i;
-let rate=.88;
-function vscore(v){let s=0;if(/eg/i.test(v.lang))s+=3;if(FEM.test(v.name))s+=6;if(/natural|online|neural|premium|enhanced/i.test(v.name))s+=3;if(/google/i.test(v.name))s+=2;if(MALE.test(v.name))s-=8;return s}
+let rate=.95;
+const NATURAL=/natural|online|neural/i;
+const isGood=v=>!!(v&&/eg/i.test(v.lang)&&NATURAL.test(v.name)&&!MALE.test(v.name));
+function vscore(v){let s=0;if(/salma/i.test(v.name))s+=20;if(/eg/i.test(v.lang))s+=4;if(NATURAL.test(v.name))s+=8;if(FEM.test(v.name))s+=4;if(/hoda|naayf|hamed/i.test(v.name)&&!NATURAL.test(v.name))s-=3;if(MALE.test(v.name))s-=10;return s}
 function arVoices(){return synth?synth.getVoices().filter(v=>/^ar/i.test(v.lang)):[]}
 function pickVoice(){if(!synth)return 0;const all=synth.getVoices(),vs=arVoices();let saved=null;try{saved=localStorage.getItem('nour-voice');const r=localStorage.getItem('nour-rate');if(r)rate=+r}catch(e){}
-  voice=vs.find(v=>v.name===saved)||vs.slice().sort((a,b)=>vscore(b)-vscore(a))[0]||null;fillVoices();return all.length}
+  const best=vs.slice().sort((a,b)=>vscore(b)-vscore(a))[0]||null;const sv=vs.find(v=>v.name===saved);voice=(sv&&(isGood(sv)||!isGood(best)))?sv:best;fillVoices();return all.length}
 function fillVoices(){const sel=$('voiceSel');if(!sel)return;const vs=arVoices();
   sel.innerHTML=vs.length?vs.map(v=>`<option value="${v.name}" ${voice&&v.name===voice.name?'selected':''}>${v.name.replace(/Microsoft |Google /,'').replace(/ - .*$/,'')} ${FEM.test(v.name)?'· صوت بنت':MALE.test(v.name)?'· صوت ولد':''}</option>`).join(''):'<option>مفيش أصوات عربي على الجهاز ده</option>';
-  $('rateIn').value=rate;$('voiceHint').hidden=!!(voice&&FEM.test(voice.name)&&/natural|online|neural/i.test(voice.name))}
+  $('rateIn').value=rate;$('voiceHint').hidden=isGood(voice)}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 
 function icons(){
@@ -666,13 +1069,22 @@ function icons(){
   $('sndIco').innerHTML=tts?'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
   $('sndBtn').classList.toggle('off',!tts);
 }
+const UNITS=[{n:1,name:'الوحدة الأولى',title:'المكان والخريطة',done:'خلّصتي الوحدة الأولى كلها: الاتجاهات، والخريطة وعناصرها، وتطور الخريطة، ومصادر المعلومات.'},
+ {n:2,name:'الوحدة التانية',title:'مدينتنا وحياتنا اليومية',done:'خلّصتي الوحدة التانية كلها: شكل مدينتنا، وتطورها، والأماكن الخدمية، ومدينة المستقبل، ومحافظات مصر.'},
+ {n:3,name:'الوحدة التالتة',title:'مصر وطننا',done:'خلّصتي أول درس في الوحدة التالتة: علم وطننا مصر.'}];
+const LT1={[L1]:'الأماكن والاتجاهات من حولنا',[L2]:'الخريطة في حياتنا',[L3]:'تطور الخريطة',[LR]:'مصادر المعلومات'};
+scenes.forEach((s,k)=>{s.u=s.u||1;s.k=k;if(s.u===1)s.lt=LT1[s.l]});
+function unitScenes(u){return scenes.filter(s=>s.u===u)}
 function buildProg(){
-  $('prog').innerHTML=scenes.map((s,k)=>`<button aria-label="${s.t}" data-k="${k}"></button>`).join('');
   $('prog').onclick=e=>{const k=e.target.dataset.k;if(k!=null){S.paused=false;go(+k)}};
-  const groups=[[L1,0],[L2,6],[L3,11],[LR,16]];
-  $('lessons').innerHTML=groups.map(g=>`<button data-k="${g[1]}">${g[0]}<span>${scenes[g[1]].t}</span></button>`).join('');
+  $('lessons').innerHTML=UNITS.map(U=>{const ss=unitScenes(U.n);const seen={};const ls=ss.filter(s=>{const key=s.l+'|'+(s.lt||'');if(seen[key])return false;seen[key]=1;return true});
+    return `<div class="unit u${U.n}"><h3>${U.name}<small>${U.title}</small></h3><div class="lessons">${ls.map(s=>`<button data-k="${s.k}">${s.l}<span>${s.lt||s.t}</span></button>`).join('')}</div></div>`}).join('');
   $('lessons').onclick=e=>{const b=e.target.closest('button');if(b)begin(+b.dataset.k)};
 }
+function drawProg(){const u=scenes[S.i].u,ss=unitScenes(u);
+  $('prog').innerHTML=ss.map(s=>`<button aria-label="${s.t}" data-k="${s.k}" class="${s.k<S.i?'done':s.k===S.i?'cur':''}"></button>`).join('');
+  $('count').textContent=ar(ss.indexOf(scenes[S.i])+1)+' / '+ar(ss.length)}
+function nextScene(){if(S.i<scenes.length-1&&scenes[S.i+1].u===scenes[S.i].u)go(S.i+1);else finish()}
 function stopAll(){tok++;if(cur){try{cur.pause()}catch(e){}cur=null}const se=document.getElementById('stageEl');se&&se.classList.remove('talking');clearInterval(tick);clearTimeout(waitT);try{synth&&synth.cancel()}catch(e){}}
 function est(t){return Math.max(3200,t.length*80)}
 function say(text,done){
@@ -683,7 +1095,7 @@ function say(text,done){
     const male=voice&&MALE.test(voice.name);
     $('stageEl').classList.add('talking');
     let idx=0;const next=()=>{if(t!==tok||S.paused)return;if(idx>=parts.length){$('stageEl').classList.remove('talking');setTimeout(fin,500);return}
-      const u=new SpeechSynthesisUtterance(parts[idx++]);u.lang=voice?voice.lang:'ar-EG';if(voice)u.voice=voice;u.rate=rate;u.pitch=male?1.35:1.08;
+      const u=new SpeechSynthesisUtterance(parts[idx++]);u.lang=voice?voice.lang:'ar-EG';if(voice)u.voice=voice;u.rate=rate;u.pitch=NATURAL.test(voice?voice.name:'')?1:(male?1.3:1.05);
       u.onend=()=>setTimeout(next,280);u.onerror=()=>setTimeout(next,200);synth.speak(u)};
     next();waitT=setTimeout(()=>{$('stageEl').classList.remove('talking');fin()},est(text)*2.6/rate+3000);
   }else{$('stageEl').classList.add('talking');waitT=setTimeout(()=>{$('stageEl').classList.remove('talking');fin()},est(text))}
@@ -695,9 +1107,8 @@ function showCap(text){const p=$('cap');p.classList.remove('in');void p.offsetWi
 
 function renderScene(){
   const s=scenes[S.i];
-  $('art').innerHTML=s.art;$('chip').textContent=s.l;$('title').textContent=s.t;
-  $('count').textContent=ar(S.i+1)+' / '+ar(scenes.length);
-  [...$('prog').children].forEach((b,k)=>{b.className=k<S.i?'done':k===S.i?'cur':''});
+  $('art').innerHTML=s.art;$('chip').textContent=(s.u>1?'و'+ar(s.u)+' · ':'')+s.l;$('title').textContent=s.t;
+  drawProg();
   $('quiz').hidden=true;$('ans').hidden=true;$('nextBtn').hidden=true;$('revealBtn').hidden=false;$('think').hidden=false;
   setStep(0);
 }
@@ -717,17 +1128,18 @@ function run(){
   else if(S.phase==='wait'){const t=tok;drawRing();tick=setInterval(()=>{if(t!==tok)return;S.left--;drawRing();if(S.left<=5&&S.left>0)beep(S.left===1?1200:880);if(S.left<=0){clearInterval(tick);S.phase='ans';run()}},1000)}
   else if(S.phase==='ans'){$('ans').hidden=false;$('revealBtn').hidden=true;$('think').hidden=true;$('nextBtn').hidden=false;S.left=0;drawRing();showCap('الإجابة: '+s.a);beep(660,.12);
     say(A_IN[S.i%3]+' '+s.a+' '+A_OUT[S.i%3],()=>{S.phase='done';run()})}
-  else if(S.phase==='done'){wait(3500,()=>{if(S.i<scenes.length-1)go(S.i+1);else finish()})}
+  else if(S.phase==='done'){wait(3500,nextScene)}
 }
 function togglePause(){
   if(cur&&!cur.ended){if(S.paused){S.paused=false;cur.play().catch(()=>{});$('stageEl').classList.add('talking')}else{S.paused=true;cur.pause();$('stageEl').classList.remove('talking')}icons();return}
   if(S.paused){S.paused=false;icons();run()}else{S.paused=true;stopAll();icons()}}
-function clip(src,onEnd,onTime){const t=tok;const au=new Audio(src);cur=au;let done=false;
-  const fin=()=>{if(done||t!==tok)return;done=true;cur=null;$('stageEl').classList.remove('talking');setTimeout(()=>{if(t===tok&&!S.paused)onEnd()},450)};
+function clip(src,onEnd,onTime){if(Array.isArray(src)){const list=src.slice();const t=tok;const step=()=>{if(t!==tok)return;const s1=list.shift();if(!s1){onEnd();return}clipOne(s1,()=>{if(t!==tok)return;if(list.length)setTimeout(step,250);else onEnd()},null,!!list.length)};step();return}clipOne(src,onEnd,onTime)}
+function clipOne(src,onEnd,onTime,quick){const t=tok;const au=new Audio(src);cur=au;let done=false;
+  const fin=()=>{if(done||t!==tok)return;done=true;cur=null;if(!quick)$('stageEl').classList.remove('talking');setTimeout(()=>{if(t===tok&&!S.paused)onEnd()},quick?0:450)};
   au.ontimeupdate=()=>{if(t===tok&&onTime)onTime(au.currentTime)};au.onended=fin;
   au.onerror=()=>{if(t!==tok)return;cur=null;toast('ملف صوت ماشتغلش، هكمّل بالكلام المكتوب.');setTimeout(fin,3000)};
   $('stageEl').classList.add('talking');au.play().catch(()=>{if(t!==tok)return;S.paused=true;icons();$('stageEl').classList.remove('talking');toast('دوسي على زرار التشغيل عشان يشتغل الصوت.')})}
-function finish(){stopAll();S.paused=true;icons();$('end').hidden=false}
+function finish(){stopAll();S.paused=true;icons();const u=scenes[S.i].u;$('endText').textContent=UNITS[u-1].done;const nx=scenes.find(s=>s.u===u+1);$('nextUnitBtn').hidden=!nx;$('nextUnitBtn').onclick=()=>{if(nx)begin(nx.k)};$('end').hidden=false}
 function begin(k){
   $('start').hidden=true;$('end').hidden=true;
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -737,21 +1149,22 @@ function begin(k){
   S.paused=false;go(k);
 }
 $('goBtn').onclick=()=>begin(0);
-$('againBtn').onclick=()=>begin(0);
+$('againBtn').onclick=()=>{$('end').hidden=true;$('start').hidden=false};
+$('homeBtn').onclick=()=>{S.paused=true;stopAll();icons();$('start').hidden=false};
 $('setBtn').onclick=()=>{if(!S.paused)togglePause();pickVoice();$('settings').hidden=false};
 $('setDone').onclick=()=>{$('settings').hidden=true};
 $('voiceSel').onchange=e=>{voice=arVoices().find(v=>v.name===e.target.value)||voice;try{localStorage.setItem('nour-voice',voice.name)}catch(x){};fillVoices()};
 $('rateIn').oninput=e=>{rate=+e.target.value;try{localStorage.setItem('nour-rate',rate)}catch(x){}};
-$('tryBtn').onclick=()=>{if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance('أهلاً يا حبيبتي، أنا مريم. يلا نتعلم سوا!');u.lang=voice?voice.lang:'ar-EG';if(voice)u.voice=voice;u.rate=rate;u.pitch=voice&&MALE.test(voice.name)?1.35:1.08;synth.speak(u)};
+$('tryBtn').onclick=()=>{if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance('أهلاً يا حبيبتي، أنا مريم. يلا نتعلم سوا!');u.lang=voice?voice.lang:'ar-EG';if(voice)u.voice=voice;u.rate=rate;u.pitch=NATURAL.test(voice?voice.name:'')?1:(voice&&MALE.test(voice.name)?1.3:1.05);synth.speak(u)};
 $('closeEnd').onclick=()=>{$('end').hidden=true};
 $('playBtn').onclick=togglePause;
-$('prevBtn').onclick=()=>{S.paused=false;go(S.i-1)};
-$('nextSceneBtn').onclick=()=>{S.paused=false;if(S.i<scenes.length-1)go(S.i+1);else finish()};
+$('prevBtn').onclick=()=>{S.paused=false;if(S.i>0&&scenes[S.i-1].u===scenes[S.i].u)go(S.i-1);else go(S.i)};
+$('nextSceneBtn').onclick=()=>{S.paused=false;nextScene()};
 $('sndBtn').onclick=()=>{if(!synth){toast('المتصفح ده مش بيدعم الصوت.');return}
   if(!tts&&!voice&&synth.getVoices().length){toast('مفيش صوت عربي على الجهاز ده.');return}
   tts=!tts;icons();if(!S.paused){stopAll();run()}};
 $('revealBtn').onclick=()=>{stopAll();S.paused=false;S.phase='ans';icons();run()};
-$('nextBtn').onclick=()=>{S.paused=false;if(S.i<scenes.length-1)go(S.i+1);else finish()};
+$('nextBtn').onclick=()=>{S.paused=false;nextScene()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();togglePause()}});
 
 buildProg();renderScene();setStep(99);icons();
