@@ -238,9 +238,9 @@ h1{font-family:var(--display);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:8
     </div>
   </main>
   <div class="controls">
-    <button class="cbtn" id="prevBtn" aria-label="الجزء اللي فات"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+    <button class="cbtn" id="prevBtn" aria-label="الصفحة اللي فاتت"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="cbtn big" id="playBtn" aria-label="تشغيل أو إيقاف"><svg viewBox="0 0 24 24" id="playIco"></svg></button>
-    <button class="cbtn" id="nextSceneBtn" aria-label="الجزء اللي بعده"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <button class="cbtn" id="nextSceneBtn" aria-label="الصفحة اللي بعدها"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="cbtn" id="sndBtn" aria-label="الصوت"><svg viewBox="0 0 24 24" id="sndIco"></svg></button>
     <button class="cbtn" id="setBtn" aria-label="اختيار الصوت"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
   </div>
@@ -1189,8 +1189,8 @@ function drawRing(){$('rfg').style.strokeDashoffset=(276.5*(1-S.left/30)).toFixe
 function run(){
   if(S.paused)return;const s=scenes[S.i];
   const A=AUD[S.i]||{};
-  if(S.phase==='narr'&&A.e){S.li=0;setStep(1);showCap(s.lines[0]);
-    clip(A.e,()=>{S.phase='ask';openQuiz();run()},tm=>{let k=0;(A.b||[]).forEach(x=>{if(tm>=x)k++});k=Math.min(k,s.lines.length-1);if(k!==S.li){S.li=k;setStep(k+1);showCap(s.lines[k])}});return}
+  if(S.phase==='narr'&&A.e){setStep(S.li+1);showCap(s.lines[S.li]);
+    clip(A.e,()=>{S.phase='ask';openQuiz();run()},tm=>{let k=0;(A.b||[]).forEach(x=>{if(tm>=x)k++});k=Math.min(k,s.lines.length-1);if(k>S.li){S.li=k;setStep(k+1);showCap(s.lines[k])}},S.li>0&&A.b?A.b[S.li-1]+.05:0);return}
   if(S.phase==='ask'&&A.q){showCap('سؤال: '+s.q);clip(A.q,()=>{S.phase='wait';run()});return}
   if(S.phase==='ans'&&A.a){$('ans').hidden=false;$('revealBtn').hidden=true;$('think').hidden=true;$('nextBtn').hidden=false;S.left=0;drawRing();showCap('الإجابة: '+s.a);beep(660,.12);
     clip(A.a,()=>{S.phase='done';run()});return}
@@ -1204,9 +1204,9 @@ function run(){
 function togglePause(){
   if(cur&&!cur.ended){if(S.paused){S.paused=false;cur.play().catch(()=>{});$('stageEl').classList.add('talking')}else{S.paused=true;cur.pause();$('stageEl').classList.remove('talking')}icons();return}
   if(S.paused){S.paused=false;icons();run()}else{S.paused=true;stopAll();icons()}}
-function clip(src,onEnd,onTime){if(Array.isArray(src)){const list=src.slice();const t=tok;const step=()=>{if(t!==tok)return;const s1=list.shift();if(!s1){onEnd();return}clipOne(s1,()=>{if(t!==tok)return;if(list.length)setTimeout(step,250);else onEnd()},null,!!list.length)};step();return}clipOne(src,onEnd,onTime)}
-function clipOne(src,onEnd,onTime,quick){const t=tok;const au=new Audio(src);cur=au;let done=false;
-  const fin=()=>{if(done||t!==tok)return;done=true;cur=null;if(!quick)$('stageEl').classList.remove('talking');setTimeout(()=>{if(t===tok&&!S.paused)onEnd()},quick?0:450)};
+function clip(src,onEnd,onTime){if(Array.isArray(src)){const list=src.slice();const t=tok;const step=()=>{if(t!==tok)return;const s1=list.shift();if(!s1){onEnd();return}clipOne(s1,()=>{if(t!==tok)return;if(list.length)setTimeout(step,250);else onEnd()},null,!!list.length)};step();return}clipOne(src,onEnd,onTime,false,arguments[3])}
+function clipOne(src,onEnd,onTime,quick,start){const t=tok;const au=new Audio(src);cur=au;let done=false;
+  const fin=()=>{if(done||t!==tok)return;done=true;cur=null;if(!quick)$('stageEl').classList.remove('talking');setTimeout(()=>{if(t===tok&&!S.paused)onEnd()},quick?0:450)};if(start)au.addEventListener('loadedmetadata',()=>{try{au.currentTime=start}catch(e){}},{once:true});
   au.ontimeupdate=()=>{if(t===tok&&onTime)onTime(au.currentTime)};au.onended=fin;
   au.onerror=()=>{if(t!==tok)return;cur=null;toast('ملف صوت ماشتغلش، هكمّل بالكلام المكتوب.');setTimeout(fin,3000)};
   $('stageEl').classList.add('talking');au.play().catch(()=>{if(t!==tok)return;S.paused=true;icons();$('stageEl').classList.remove('talking');toast('دوسي على زرار التشغيل عشان يشتغل الصوت.')})}
@@ -1229,14 +1229,26 @@ $('rateIn').oninput=e=>{rate=+e.target.value;try{localStorage.setItem('nour-rate
 $('tryBtn').onclick=()=>{if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance('أهلاً يا حبيبتي، أنا مريم. يلا نتعلم سوا!');u.lang=voice?voice.lang:'ar-EG';if(voice)u.voice=voice;u.rate=rate;u.pitch=NATURAL.test(voice?voice.name:'')?1:(voice&&MALE.test(voice.name)?1.3:1.05);synth.speak(u)};
 $('closeEnd').onclick=()=>{$('end').hidden=true};
 $('playBtn').onclick=togglePause;
-$('prevBtn').onclick=()=>{S.paused=false;if(S.i>0&&scenes[S.i-1].u===scenes[S.i].u)go(S.i-1);else go(S.i)};
-$('nextSceneBtn').onclick=()=>{S.paused=false;nextScene()};
+function resetQuiz(){$('quiz').hidden=true;$('ans').hidden=true;$('nextBtn').hidden=true;$('revealBtn').hidden=false;$('think').hidden=false}
+function toLine(k){stopAll();resetQuiz();S.phase='narr';S.li=k;S.paused=false;icons();run()}
+function pageNext(){const s=scenes[S.i];
+  if(S.phase==='narr'&&S.li<s.lines.length-1)return toLine(S.li+1);
+  if(S.phase==='narr'){stopAll();S.paused=false;S.phase='ask';icons();openQuiz();return run()}
+  if(S.phase==='ask'||S.phase==='wait'){stopAll();S.paused=false;S.phase='ans';icons();return run()}
+  S.paused=false;nextScene()}
+function pagePrev(){const s=scenes[S.i];
+  if(S.phase==='narr'&&S.li>0)return toLine(S.li-1);
+  if(S.phase==='narr'){if(S.i>0){S.paused=false;go(S.i-1)}else toLine(0);return}
+  if(S.phase==='ask'||S.phase==='wait')return toLine(s.lines.length-1);
+  stopAll();resetQuiz();S.paused=false;S.phase='ask';icons();openQuiz();run()}
+$('prevBtn').onclick=pagePrev;
+$('nextSceneBtn').onclick=pageNext;
 $('sndBtn').onclick=()=>{if(!synth){toast('المتصفح ده مش بيدعم الصوت.');return}
   if(!tts&&!voice&&synth.getVoices().length){toast('مفيش صوت عربي على الجهاز ده.');return}
   tts=!tts;icons();if(!S.paused){stopAll();run()}};
 $('revealBtn').onclick=()=>{stopAll();S.paused=false;S.phase='ans';icons();run()};
 $('nextBtn').onclick=()=>{S.paused=false;nextScene()};
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();togglePause()}});
+document.addEventListener('keydown',e=>{if(!$('start').hidden||!$('game').hidden||!$('end').hidden)return;if(e.code==='Space'&&e.target===document.body){e.preventDefault();togglePause()}if(e.key==='ArrowLeft')pageNext();if(e.key==='ArrowRight')pagePrev()});
 
 /* ---------- unit games ---------- */
 const BCOL=['#ffb3a7','#ffe08a','#b9e4a8','#a9d8f0'];
